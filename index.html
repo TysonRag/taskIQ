@@ -1,0 +1,1079 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Impactful FocusIQ | Pareto Task Navigator</title>
+<style>
+:root{
+  --navy:#283572;--blue:#3459a4;--teal:#00a29a;--yellow:#ffcc00;
+  --bg:#f3f5fa;--card:#ffffff;--ink:#1c2340;--muted:#667092;--line:#e1e5ef;
+  --red:#d64545;--amber:#e89a00;--green:#2e9d63;--soft:#eef2fa;--tealsoft:#e3f5f4;
+  --shadow:0 1px 2px rgba(40,53,114,.06),0 4px 14px rgba(40,53,114,.06);
+  --radius:12px;
+  font-family:"Open Sans","Segoe UI",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root{--bg:#f3f5fa}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.45}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+/* header */
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:18px;padding:10px 22px;background:var(--navy);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.brand{display:flex;align-items:center;gap:10px;min-width:200px}
+.brand b{font-size:18px;letter-spacing:.2px}
+.brand small{display:block;font-size:11px;opacity:.8}
+.brand .iq{color:var(--yellow)}
+nav#nav{display:flex;gap:4px;flex:1;flex-wrap:wrap}
+nav#nav button{background:transparent;border:0;color:#dfe5ff;padding:8px 12px;border-radius:8px;font-weight:600;font-size:13px}
+nav#nav button:hover{background:rgba(255,255,255,.08)}
+nav#nav button.on{background:#fff;color:var(--navy)}
+.top-right{display:flex;align-items:center;gap:10px}
+.top-right select{background:#33418a;color:#fff;border:1px solid #4a58a6;border-radius:8px;padding:6px 8px;font-size:12px}
+.pill{font-size:11px;padding:4px 9px;border-radius:20px;background:#33418a;white-space:nowrap}
+.pill.ok{background:var(--teal)}.pill.warn{background:var(--amber);color:#1c2340}
+.bell{position:relative;background:#33418a;border:0;border-radius:8px;color:#fff;padding:6px 10px;font-size:14px}
+.bell span{position:absolute;top:-6px;inset-inline-end:-6px;background:var(--yellow);color:var(--navy);font-size:10px;font-weight:700;border-radius:10px;padding:1px 6px}
+/* agent bar */
+.agentbar{background:linear-gradient(90deg,var(--blue),var(--teal));padding:12px 22px 10px}
+.agent-inner{display:flex;gap:10px;align-items:center;background:#fff;border-radius:12px;padding:6px 6px 6px 14px;box-shadow:var(--shadow)}
+.agent-inner .spark{color:var(--teal);font-size:18px}
+.agent-inner input{flex:1;border:0;outline:0;padding:8px 0;font-size:14px}
+.agent-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:20px;padding:3px 10px;font-size:12px}
+.chip:hover{background:rgba(255,255,255,.3)}
+/* layout */
+main{padding:20px 22px 60px;max-width:1500px;margin:0 auto}
+h1{font-size:22px;margin:0 0 4px;color:var(--navy)}
+h2{font-size:16px;margin:0 0 10px;color:var(--navy)}
+h3{font-size:14px;margin:0 0 8px;color:var(--navy)}
+.sub{color:var(--muted);margin:0 0 16px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g-focus{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+@media (max-width:1050px){.g2,.g3,.g-focus{grid-template-columns:1fr}}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px;border:1px solid var(--line)}
+.card.accent{border-top:4px solid var(--teal)}
+.card.navy{border-top:4px solid var(--navy)}
+.card.gold{border-top:4px solid var(--yellow)}
+.kpis{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;margin-bottom:16px}
+@media (max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}}
+.kpi{background:#fff;border-radius:12px;padding:12px 14px;border:1px solid var(--line);box-shadow:var(--shadow);cursor:pointer}
+.kpi .n{font-size:26px;font-weight:700;color:var(--navy);line-height:1.1}
+.kpi .l{font-size:12px;color:var(--muted)}
+.kpi.red .n{color:var(--red)}.kpi.amber .n{color:var(--amber)}.kpi.teal .n{color:var(--teal)}.kpi.green .n{color:var(--green)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sp{flex:1}
+.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px;font-weight:600;font-size:13px;color:var(--navy)}
+.btn:hover{border-color:var(--blue)}
+.btn.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+.btn.teal{background:var(--teal);color:#fff;border-color:var(--teal)}
+.btn.gold{background:var(--yellow);color:var(--navy);border-color:var(--yellow)}
+.btn.danger{color:var(--red)}
+.btn.sm{padding:4px 9px;font-size:12px}
+.btn:disabled{opacity:.5;cursor:wait}
+input.in,select.in,textarea.in{border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:#fff;width:100%}
+textarea.in{min-height:90px;resize:vertical}
+label.f{display:block;font-size:12px;color:var(--muted);font-weight:600;margin:8px 0 3px}
+table.t{width:100%;border-collapse:collapse;font-size:13px}
+table.t th{text-align:start;font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);padding:8px;border-bottom:2px solid var(--line);background:#fafbfe;position:sticky;top:0}
+table.t td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+table.t tr.click:hover td{background:#f6f8fd;cursor:pointer}
+.ref{font-family:Consolas,monospace;font-size:12px;color:var(--blue);font-weight:700;white-space:nowrap}
+.tag{display:inline-block;font-size:11px;font-weight:600;border-radius:20px;padding:2px 8px;margin:1px 2px 1px 0;white-space:nowrap;background:var(--soft);color:var(--navy)}
+.tag.overdue{background:#fde8e8;color:var(--red)}
+.tag.due{background:#fff4d6;color:#8a6100}
+.tag.stale{background:#fdeedd;color:#a24d00}
+.tag.blocked{background:#f1e5fb;color:#6b2fa1}
+.tag.vital{background:var(--teal);color:#fff}
+.tag.done{background:#e2f4ea;color:var(--green)}
+.tag.prio{background:#e8edf8;color:var(--blue)}
+.st{font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px;white-space:nowrap}
+.st-ns{background:#eef0f5;color:#555e7d}.st-ip{background:#e0ecff;color:var(--blue)}.st-bl{background:#f1e5fb;color:#6b2fa1}.st-df{background:#f4f1e6;color:#7a6a2d}.st-dn{background:#e2f4ea;color:var(--green)}
+.scorebar{height:6px;background:var(--soft);border-radius:4px;overflow:hidden;min-width:60px}
+.scorebar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--navy))}
+.muted{color:var(--muted)}.small{font-size:12px}.b{font-weight:700}
+.focus-item{display:grid;grid-template-columns:28px 1fr auto;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.focus-item:hover{background:#f7f9fd}
+.focus-item .rank{width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700;font-size:12px}
+.brief p{margin:6px 0}
+.brief ul{margin:4px 0 8px;padding-inline-start:18px}
+.callout{background:var(--tealsoft);border-inline-start:4px solid var(--teal);padding:10px 12px;border-radius:8px;margin:8px 0}
+.callout.gold{background:#fff8dc;border-color:var(--yellow)}
+.callout.red{background:#fdecec;border-color:var(--red)}
+svg text{font-family:"Open Sans","Segoe UI",Arial,sans-serif}
+.chart{width:100%;height:auto;display:block}
+.legend{display:flex;gap:12px;font-size:11px;color:var(--muted);flex-wrap:wrap;margin-top:4px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-inline-end:4px;vertical-align:-1px}
+/* kanban */
+.kanban{display:grid;grid-template-columns:repeat(5,minmax(200px,1fr));gap:12px;overflow-x:auto}
+.col{background:#e9edf6;border-radius:12px;padding:10px;min-height:300px}
+.col h3{display:flex;justify-content:space-between}
+.col.drag{outline:2px dashed var(--teal)}
+.kcard{background:#fff;border-radius:10px;padding:10px;margin-bottom:8px;box-shadow:var(--shadow);cursor:grab;border-inline-start:4px solid var(--line)}
+.kcard.vital{border-inline-start-color:var(--teal)}
+.kcard.late{border-inline-start-color:var(--red)}
+/* drawer */
+.drawer{position:fixed;top:0;inset-inline-end:0;width:min(560px,100%);height:100vh;background:#fff;z-index:50;box-shadow:-8px 0 30px rgba(0,0,0,.18);display:flex;flex-direction:column}
+.drawer .dh{background:var(--navy);color:#fff;padding:14px 18px;display:flex;gap:10px;align-items:flex-start}
+.drawer .dh h2{color:#fff;margin:2px 0 0;font-size:16px}
+.drawer .db{padding:14px 18px;overflow:auto;flex:1}
+.x{background:transparent;border:0;color:inherit;font-size:22px;line-height:1}
+.comment{background:#f6f8fc;border-radius:10px;padding:8px 10px;margin:6px 0}
+.comment .who{font-size:12px;font-weight:700;color:var(--navy)}
+.comment .when{font-size:11px;color:var(--muted)}
+.mention{color:var(--teal);font-weight:700}
+.hist{font-size:12px;border-inline-start:2px solid var(--line);padding-inline-start:10px;margin:4px 0;color:#4b5375}
+/* modal */
+.modal-wrap{position:fixed;inset:0;background:rgba(20,26,60,.45);z-index:60;display:grid;place-items:center;padding:20px}
+.modal{background:#fff;border-radius:14px;width:min(880px,100%);max-height:88vh;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.modal-h{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.modal-h h3{margin:0;font-size:16px}
+.modal-b{padding:14px 18px;overflow:auto}
+.modal-f{padding:12px 18px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end}
+.toast{position:fixed;bottom:20px;inset-inline-start:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;z-index:80;box-shadow:var(--shadow);display:flex;gap:12px;align-items:center}
+.toast button{background:var(--yellow);color:var(--navy);border:0;border-radius:6px;padding:3px 9px;font-weight:700}
+.drop{border:2px dashed #b9c3dd;border-radius:12px;padding:26px;text-align:center;background:#fafbff;cursor:pointer}
+.drop.over{border-color:var(--teal);background:var(--tealsoft)}
+.spinner{display:inline-block;width:14px;height:14px;border:2px solid rgba(0,0,0,.15);border-top-color:var(--teal);border-radius:50%;animation:spin .8s linear infinite;vertical-align:-2px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.notif{display:flex;gap:10px;padding:9px 6px;border-bottom:1px solid var(--line)}
+.notif.unread{background:#f3fbfa}
+.notif .ic{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-size:13px;flex:none}
+.op{display:flex;gap:10px;align-items:flex-start;padding:8px;border:1px solid var(--line);border-radius:8px;margin:6px 0}
+.op code{font-size:11px;color:var(--muted)}
+.foot{color:var(--muted);font-size:11px;text-align:center;padding:20px}
+.stepper{counter-reset:s;list-style:none;padding:0;margin:0}
+.stepper li{counter-increment:s;padding:6px 0 6px 34px;position:relative}
+.stepper li::before{content:counter(s);position:absolute;inset-inline-start:0;top:5px;width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;font-size:12px;display:grid;place-items:center}
+</style>
+<script defer src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#fff"/><path d="M9 24 L9 10" stroke="#283572" stroke-width="4" stroke-linecap="round"/><circle cx="9" cy="6" r="0" fill="#ffcc00"/><path d="M15 24 L15 15" stroke="#3459a4" stroke-width="4" stroke-linecap="round"/><path d="M21 24 L21 19" stroke="#00a29a" stroke-width="4" stroke-linecap="round"/><path d="M27 24 L27 22" stroke="#ffcc00" stroke-width="4" stroke-linecap="round"/></svg>
+    <div><b>Focus<span class="iq">IQ</span></b><small>Impactful · Powered by LRMG</small></div>
+  </div>
+  <nav id="nav">
+    <button data-view="navigator">Navigator</button>
+    <button data-view="tasks">Tasks</button>
+    <button data-view="capture">Capture &amp; Import</button>
+    <button data-view="digest">Alerts &amp; Digest</button>
+    <button data-view="team">People &amp; Priorities</button>
+    <button data-view="log">Activity</button>
+    <button data-view="settings">Settings</button>
+  </nav>
+  <div class="top-right">
+    <span id="syncPill" class="pill">Local</span>
+    <select id="meSel" title="Who is using FocusIQ on this device"></select>
+    <button id="bellBtn" class="bell" title="My notifications">&#128276;<span id="bellCount"></span></button>
+  </div>
+</header>
+<section class="agentbar">
+  <div class="agent-inner">
+    <span class="spark">&#10022;</span>
+    <input id="agentInput" placeholder="Tell FocusIQ what to change or ask where to focus, e.g. &quot;Reassign T-0003 to Noel and move it to Friday&quot;">
+    <button id="agentGo" class="btn primary">Run</button>
+  </div>
+  <div class="agent-chips">
+    <button class="chip" data-prompt="Where should we throw our effort this week for maximum impact?">Where should we focus this week?</button>
+    <button class="chip" data-prompt="Which tasks should be deferred so the vital few get done? Propose new due dates.">What should we defer?</button>
+    <button class="chip" data-prompt="Who is overloaded? Suggest reassignments to balance the vital few.">Balance workload</button>
+    <button class="chip" data-prompt="Mark all tasks overdue by more than 30 days as Blocked and add a comment asking the owner for an update.">Flag long-overdue tasks</button>
+  </div>
+</section>
+<main id="main"></main>
+<div id="drawer" class="drawer hidden"></div>
+<div id="modalWrap" class="modal-wrap hidden"><div class="modal"><div class="modal-h"><h3 id="modalTitle"></h3><button class="x" data-act="closeModal" aria-label="Close">&times;</button></div><div id="modalBody" class="modal-b"></div><div id="modalFoot" class="modal-f"></div></div></div>
+<div id="toast" class="toast hidden"></div>
+<input type="file" id="fileInput" class="hidden" accept=".txt,.vtt,.srt,.md,.docx,.xlsx,.xls,.csv,.pdf">
+<input type="file" id="jsonInput" class="hidden" accept=".json">
+<script>
+(function(){
+'use strict';
+/* ============ CORE HELPERS ============ */
+var LS_KEY='focusiq_state_v1', LS_AI='focusiq_ai_key', LS_ME='focusiq_me', LS_CONN='focusiq_conn';
+var STATUSES=['Not started','In progress','Blocked','Deferred','Done'];
+var ST_CLASS={'Not started':'st-ns','In progress':'st-ip','Blocked':'st-bl','Deferred':'st-df','Done':'st-dn'};
+var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+var DOW=['sunday','monday','tuesday','wednesday','thursday','friday','saturday'];
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function uid(p){return (p||'id')+'_'+Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4);}
+function localISO(d){d=d||new Date();var z=new Date(d.getTime()-d.getTimezoneOffset()*60000);return z.toISOString().slice(0,10);}
+function TODAY(){return localISO();}
+function nowISO(){return new Date().toISOString();}
+function addDays(iso,n){var d=new Date(iso+'T00:00:00');d.setDate(d.getDate()+n);return localISO(d);}
+function diffDays(a,b){return Math.round((Date.parse(String(b).slice(0,10)+'T00:00:00')-Date.parse(String(a).slice(0,10)+'T00:00:00'))/86400000);}
+function fmtD(iso){if(!iso)return '—';var d=new Date(String(iso).slice(0,10)+'T00:00:00');if(isNaN(d))return esc(iso);return d.getDate()+' '+MON[d.getMonth()]+(d.getFullYear()!==new Date().getFullYear()?' '+d.getFullYear():'');}
+function fmtDT(iso){var d=new Date(iso);if(isNaN(d))return '';return d.getDate()+' '+MON[d.getMonth()]+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
+function weekKey(iso){var d=new Date((iso||TODAY())+'T00:00:00');var day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);return localISO(d);}
+function clamp(n,a,b){n=Number(n);if(isNaN(n))n=a;return Math.max(a,Math.min(b,n));}
+function parseDateLoose(s,base){
+  if(!s)return null;s=String(s).trim().toLowerCase().replace(/[.,]$/,'');base=base||TODAY();
+  var m;
+  if((m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/)))return m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0');
+  if((m=s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})$/))){var y=m[3].length===2?'20'+m[3]:m[3];return y+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0');}
+  if(s==='today'||s==='eod')return base;
+  if(s==='tomorrow')return addDays(base,1);
+  if(s==='next week')return addDays(base,7);
+  if(s==='end of month'||s==='eom'){var d0=new Date(base+'T00:00:00');return localISO(new Date(d0.getFullYear(),d0.getMonth()+1,0));}
+  if((m=s.match(/^\+?(\d+)\s*(d|day|days)?$/)))return addDays(base,+m[1]);
+  if((m=s.match(/^\+?(\d+)\s*(w|wk|week|weeks)$/)))return addDays(base,7*m[1]);
+  if((m=s.match(/^(?:in\s+)?(\d+)\s+(day|days|week|weeks)$/)))return addDays(base,(/week/.test(m[2])?7:1)*m[1]);
+  var w=s.replace(/^(next|this|on|by)\s+/,'');
+  var idx=DOW.findIndex(function(d){return d.indexOf(w)===0&&w.length>=3;});
+  if(idx>=0){var b=new Date(base+'T00:00:00');var delta=(idx-b.getDay()+7)%7;if(delta===0)delta=7;return addDays(base,delta);}
+  if((m=s.match(/^(\d{1,2})\s*([a-z]{3})[a-z]*\s*(\d{4})?$/))){var mi=MON.findIndex(function(x){return x.toLowerCase()===m[2];});if(mi>=0){var yy=m[3]||String(new Date(base).getFullYear());var c=yy+'-'+String(mi+1).padStart(2,'0')+'-'+m[1].padStart(2,'0');if(!m[3]&&c<base)c=(+yy+1)+c.slice(4);return c;}}
+  var dt=new Date(s);if(!isNaN(dt))return localISO(dt);
+  return null;
+}
+
+/* ============ STATE ============ */
+var state=null;
+var conn=JSON.parse(localStorage.getItem(LS_CONN)||'{}');
+var ui={view:'navigator',filters:{q:'',owner:'',status:'open',priority:'',bucket:''},tasksMode:'table',drawerId:null,brief:null,importRows:null,importMeta:null,undo:[],notifFor:'me',sortBy:'score'};
+
+function defaultSettings(){return {staleDays:20,reminderDays:[7,3,1],escalateDays:7,capacity:8,vitalShare:20,model:'gemini-2.5-flash',digestDay:'Monday',digestHour:7,leaderEmail:'',updatedAt:nowISO()};}
+function S(){return state.settings;}
+function live(arr){return arr.filter(function(x){return !x.deleted;});}
+function people(){return live(state.people).sort(function(a,b){return a.name.localeCompare(b.name);});}
+function priorities(){return live(state.priorities).sort(function(a,b){return (b.weight||0)-(a.weight||0);});}
+function tasks(){return live(state.tasks);}
+function byId(arr,id){for(var i=0;i<arr.length;i++){if(arr[i].id===id)return arr[i];}return null;}
+function person(id){return byId(state.people,id);}
+function pname(id){var p=person(id);return p?p.name:'Unassigned';}
+function first(id){var p=person(id);return p?p.name.split(' ')[0]:'Unassigned';}
+function prio(id){return byId(state.priorities,id);}
+function me(){return localStorage.getItem(LS_ME)||'';}
+function meName(){var p=person(me());return p?p.name:'Someone';}
+function taskByRef(ref){ref=String(ref||'').toUpperCase().trim();return tasks().find(function(t){return t.ref===ref;})||null;}
+function isOpen(t){return t.status!=='Done'&&!t.deleted;}
+function openTasks(){return tasks().filter(isOpen);}
+function ageDays(t){var end=t.status==='Done'&&t.completedAt?t.completedAt.slice(0,10):TODAY();return Math.max(0,diffDays(t.createdAt.slice(0,10),end));}
+function dueIn(t){return t.dueDate?diffDays(TODAY(),t.dueDate):null;}
+function touch(o){o.updatedAt=nowISO();return o;}
+function nextRef(){var mx=0;state.tasks.forEach(function(t){var n=parseInt(String(t.ref).replace(/\D/g,''),10);if(n>mx)mx=n;});return 'T-'+String(mx+1).padStart(4,'0');}
+
+function load(){
+  var raw=localStorage.getItem(LS_KEY);
+  if(raw){try{state=JSON.parse(raw);}catch(e){state=null;}}
+  if(!state){state=seed();}
+  state.settings=Object.assign(defaultSettings(),state.settings||{});
+  ['people','priorities','tasks','notifications','audit'].forEach(function(k){if(!Array.isArray(state[k]))state[k]=[];});
+  if(!me()||!person(me())){var t=people().find(function(p){return /tyson/i.test(p.name);})||people()[0];if(t)localStorage.setItem(LS_ME,t.id);}
+}
+var saveTimer=null;
+function save(skipRemote){
+  state.updatedAt=nowISO();
+  if(state.notifications.length>600)state.notifications=state.notifications.slice(0,600);
+  if(state.audit.length>1500)state.audit=state.audit.slice(0,1500);
+  localStorage.setItem(LS_KEY,JSON.stringify(state));
+  if(!skipRemote&&conn.scriptUrl){clearTimeout(saveTimer);saveTimer=setTimeout(pushRemote,1200);}
+}
+function audit(text,via,taskId){state.audit.unshift({id:uid('a'),at:nowISO(),by:meName(),via:via||'manual',text:text,taskId:taskId||null,updatedAt:nowISO()});}
+
+/* ============ DEMO SEED ============ */
+function seed(){
+  var t=TODAY(), now=nowISO();
+  function P(id,name,email,role,cap){return {id:id,name:name,email:email,role:role,capacity:cap||8,updatedAt:now};}
+  var ppl=[P('p_tyson','Tyson Ragunath','Tyson.Ragunath@impactful.co.za','Executive Head – EdTech & B2C',10),P('p_sandile','Sandile Ntuli','SandileN@lrmg.co.za','Pre-Sales & Solutions Consultant'),P('p_noel','Noel Mthembu','NoelM@lrmg.co.za','Learner'),P('p_bridget','Bridget Theron','BridgetT@impactful.co.za','MD – Impactful',6),P('p_jonathan','Jonathan Prabudass','','Exco – Vendor / Tech')];
+  function R(id,name,w,d){return {id:id,name:name,weight:w,description:d,active:true,createdAt:now,updatedAt:now};}
+  var pr=[R('pr_budget','FY28 budget & EBITDA recovery',5,'Close the FY27 EBITDA gap and land a credible FY28 budget.'),R('pr_accounts','Protect & grow key accounts',4,'Discovery, SAA and top Questionmark renewals.'),R('pr_aqp','AQP Wave 1 activation',4,'ICB, SAIPA, IOBSA, SABPP.'),R('pr_tag','Tag Team account activation',3,'11 accounts, revenue at risk.'),R('pr_bau','Operational hygiene / BAU',1,'Necessary but low-leverage work.')];
+  var n=0;
+  function T(title,owner,prId,imp,eff,cOff,dOff,status,srcType,srcName,desc){n++;var c=addDays(t,cOff)+'T08:00:00.000Z';var task={id:uid('t'),ref:'T-'+String(n).padStart(4,'0'),title:title,description:desc||'',ownerId:owner,createdBy:'p_tyson',priorityId:prId,impact:imp,effort:eff,status:status,createdAt:c,dueDate:dOff==null?null:addDays(t,dOff),completedAt:null,updatedAt:now,source:{type:srcType||'manual',name:srcName||''},watchers:['p_tyson'],comments:[],history:[{at:c,by:'Tyson Ragunath',via:srcType==='manual'?'manual':'import',text:'Created from '+(srcName||'manual entry')}],demo:true};
+    if(status==='Done'){task.completedAt=addDays(t,dOff==null?-1:dOff)+'T15:00:00.000Z';}
+    return task;}
+  var ex='Exco Strategy Session transcript';
+  var tk=[
+    T('Submit FY28 first-draft budget in Prophix','p_tyson','pr_budget',5,3,-10,4,'In progress','transcript',ex,'Draft due in Prophix 11 Dec 16:00.'),
+    T('Build EBITDA recovery plan for the FY27 gap','p_bridget','pr_budget',5,4,-3,10,'Not started','transcript',ex,'Forecast EBITDA is behind budget; plan levers and owners.'),
+    T('Discovery: expansion proposal to the economic buyer','p_sandile','pr_accounts',4,3,-22,-2,'In progress','excel','Account Activations tracker.xlsx','Build on the confirmed renewal.'),
+    T('SAA certificate dashboard: UAT sign-off','p_noel','pr_accounts',4,2,-15,6,'In progress','manual','',''),
+    T('ICB: book F1 activation meeting','p_sandile','pr_aqp',4,2,-5,3,'Not started','word','AQP Activation Plan.docx',''),
+    T('SAIPA: draft Questionmark proposal','p_tyson','pr_aqp',3,3,-25,12,'Not started','word','AQP Activation Plan.docx',''),
+    T('IOBSA and SABPP: map decision makers','p_noel','pr_aqp',3,2,-8,9,'Not started','word','AQP Activation Plan.docx',''),
+    T('Tag Team: refresh account plans for the 11 accounts','p_jonathan','pr_tag',3,4,-30,-6,'Blocked','transcript',ex,'Waiting on research pack.'),
+    T('Update CRM pipeline hygiene','p_noel','pr_bau',2,2,-12,2,'Not started','manual','',''),
+    T('Clean up shared drive folder structure','p_sandile','pr_bau',1,3,-40,20,'Deferred','manual','',''),
+    T('Prepare Impactful MD review pack (14 Dec)','p_tyson','pr_budget',5,2,-2,7,'Not started','transcript',ex,''),
+    T('Renewal health check: top 10 Questionmark clients','p_sandile','pr_accounts',4,3,-6,14,'Not started','excel','Account Activations tracker.xlsx',''),
+    T('Write SkillSite door-opener email sequence','p_jonathan','pr_tag',2,2,-9,5,'In progress','manual','',''),
+    T('Confirm Discovery renewal paperwork','p_tyson','pr_accounts',5,2,-48,-41,'Done','manual','',''),
+    T('Send Exco session pre-read','p_tyson','pr_budget',3,1,-12,-5,'Done','manual','',''),
+    T('Draft AQP Wave 1 target list','p_noel','pr_aqp',3,2,-30,-16,'Done','manual','',''),
+    T('Load Tag Team pods into the tracker','p_sandile','pr_tag',2,1,-20,-10,'Done','manual','','')
+  ];
+  tk[2].comments.push({id:uid('c'),at:addDays(t,-1)+'T09:30:00.000Z',by:'Tyson Ragunath',text:'@Sandile can we get this in front of the economic buyer before the 14th? It anchors our FY28 numbers.',mentions:['p_sandile']});
+  return {version:1,people:ppl,priorities:pr,tasks:tk,notifications:[],audit:[{id:uid('a'),at:now,by:'FocusIQ',via:'system',text:'Sample data loaded. Clear it in Settings when you are ready to go live.',updatedAt:now}],settings:defaultSettings(),demo:true};
+}
+
+/* ============ PARETO SCORING ============ */
+function prWeight(t){var p=prio(t.priorityId);return p&&!p.deleted&&p.active!==false?(+p.weight||1):1;}
+function valueOf(t){return (+t.impact||3)*prWeight(t);}
+function urgency(t){var d=dueIn(t);if(d==null)return 1;if(d<0)return 1.5;if(d<=3)return 1.35;if(d<=7)return 1.2;if(d<=14)return 1.1;return 1;}
+function score(t){return Math.round(valueOf(t)*urgency(t)/Math.sqrt(+t.effort||3)*10)/10;}
+function scorePct(t){return Math.min(100,Math.round(score(t)/37.5*100));}
+function ranked(){return openTasks().filter(function(t){return t.status!=='Deferred';}).sort(function(a,b){return score(b)-score(a);});}
+function vitalFew(){var r=ranked();if(!r.length)return [];var n=Math.max(1,Math.ceil(r.length*(S().vitalShare||20)/100));return r.slice(0,n);}
+function vitalSet(){var s={};vitalFew().forEach(function(t){s[t.id]=1;});return s;}
+function whyText(t){var p=prio(t.priorityId);var d=dueIn(t);return 'Impact '+(t.impact||3)+' × '+(p?'“'+p.name+'” weight '+prWeight(t):'no priority (weight 1)')+' = value '+valueOf(t)+'; urgency ×'+urgency(t)+(d!=null?' ('+(d<0?(-d)+'d overdue':'due in '+d+'d')+')':'')+'; effort '+(t.effort||3)+' → focus score '+score(t)+'.';}
+function quadrant(t){var hi=(+t.impact||3)>=4,lo=(+t.effort||3)<=2;return hi&&lo?'Quick win':hi?'Big bet':lo?'Fill-in':'Time sink';}
+function alertsOf(t){
+  if(!isOpen(t))return [];var a=[];var d=dueIn(t);
+  if(d!=null){if(d<0)a.push({k:'overdue',l:'Overdue '+(-d)+'d'});else if(d===0)a.push({k:'due',l:'Due today'});else if(d<=Math.max.apply(null,S().reminderDays.concat([3])))a.push({k:'due',l:'Due in '+d+'d'});}
+  var age=ageDays(t);if(age>=S().staleDays)a.push({k:'stale',l:'Open '+age+'d'});
+  if(t.status==='Blocked')a.push({k:'blocked',l:'Blocked'});
+  return a;
+}
+function alertTags(t){return alertsOf(t).map(function(a){return '<span class="tag '+a.k+'">'+esc(a.l)+'</span>';}).join('');}
+function statusPill(s){return '<span class="st '+(ST_CLASS[s]||'st-ns')+'">'+esc(s)+'</span>';}
+
+/* ============ NOTIFICATIONS ENGINE ============ */
+function notify(toId,type,t,text,key){
+  if(!toId||!person(toId))return;
+  key=key||(type+':'+(t?t.id:'')+':'+Date.now());
+  if(state.notifications.some(function(n){return n.key===key&&n.toId===toId;}))return;
+  state.notifications.unshift({id:uid('n'),key:key,toId:toId,type:type,taskId:t?t.id:null,text:text,at:nowISO(),read:false,emailed:false,updatedAt:nowISO()});
+}
+function runAlertEngine(){
+  var s=S(), wk=weekKey();
+  openTasks().forEach(function(t){
+    if(!t.ownerId||t.status==='Deferred')return;
+    var d=dueIn(t);
+    if(d!=null){
+      if(d<0){notify(t.ownerId,'overdue',t,t.ref+' “'+t.title+'” is overdue by '+(-d)+' day(s).','overdue:'+t.id+':'+wk);
+        if(-d>=s.escalateDays&&t.createdBy&&t.createdBy!==t.ownerId)notify(t.createdBy,'escalation',t,'Escalation: '+t.ref+' owned by '+pname(t.ownerId)+' is '+(-d)+' days overdue.','esc:'+t.id+':'+wk);}
+      else if(d===0||s.reminderDays.indexOf(d)>=0){notify(t.ownerId,'due',t,t.ref+' “'+t.title+'” is due '+(d===0?'today':'in '+d+' day(s)')+' ('+fmtD(t.dueDate)+').','due:'+t.id+':'+t.dueDate+':'+d);}
+    }
+    var age=ageDays(t);
+    if(age>=s.staleDays){var bucket=Math.floor((age-s.staleDays)/7);
+      notify(t.ownerId,'stale',t,t.ref+' “'+t.title+'” has been open for '+age+' days. Close it, re-plan it or defer it.','stale:'+t.id+':'+bucket);
+      if(t.createdBy&&t.createdBy!==t.ownerId)notify(t.createdBy,'stale',t,t.ref+' (owner '+pname(t.ownerId)+') has been open for '+age+' days.','stale:'+t.id+':'+bucket);}
+  });
+}
+function myUnread(){return state.notifications.filter(function(n){return n.toId===me()&&!n.read;}).length;}
+
+/* ============ TASK MUTATIONS ============ */
+function fmtVal(k,v){if(k==='ownerId')return pname(v);if(k==='priorityId'){var p=prio(v);return p?p.name:'none';}if(k==='dueDate')return v?fmtD(v):'none';return v==null||v===''?'—':String(v);}
+var FIELD_LABEL={title:'Title',description:'Description',ownerId:'Owner',status:'Status',dueDate:'Due',impact:'Impact',effort:'Effort',priorityId:'Priority'};
+function updateTask(t,changes,via){
+  var parts=[];
+  Object.keys(changes).forEach(function(k){
+    var v=changes[k];if(k==='impact'||k==='effort')v=clamp(v,1,5);
+    if(t[k]===v||(t[k]==null&&v===''))return;
+    var old=t[k];t[k]=v;parts.push((FIELD_LABEL[k]||k)+': '+fmtVal(k,old)+' → '+fmtVal(k,v));
+    if(k==='ownerId'&&v){if(v!==me())notify(v,'assigned',t,meName()+' assigned you '+t.ref+' “'+t.title+'”'+(t.dueDate?' (due '+fmtD(t.dueDate)+')':'')+'.');if(t.watchers.indexOf(v)<0)t.watchers.push(v);}
+    if(k==='status'){if(v==='Done'){t.completedAt=nowISO();(t.watchers||[]).forEach(function(w){if(w!==me()&&w!==t.ownerId)notify(w,'completed',t,t.ref+' “'+t.title+'” was completed by '+meName()+'.');});}else{t.completedAt=null;}}
+  });
+  if(parts.length){touch(t);t.history.push({at:nowISO(),by:meName(),via:via||'manual',text:parts.join('; ')});audit(t.ref+' – '+parts.join('; '),via,t.id);}
+  return parts.length;
+}
+function createTask(o,via){
+  var t={id:uid('t'),ref:nextRef(),title:String(o.title||'Untitled task').slice(0,200),description:o.description||'',ownerId:o.ownerId||'',createdBy:me(),priorityId:o.priorityId||'',impact:clamp(o.impact||3,1,5),effort:clamp(o.effort||3,1,5),status:STATUSES.indexOf(o.status)>=0?o.status:'Not started',createdAt:o.createdAt||nowISO(),dueDate:o.dueDate||null,completedAt:null,updatedAt:nowISO(),source:o.source||{type:via||'manual',name:''},watchers:[me()].filter(Boolean),comments:[],history:[]};
+  if(t.ownerId&&t.watchers.indexOf(t.ownerId)<0)t.watchers.push(t.ownerId);
+  if(o.quote)t.source.quote=o.quote;
+  t.history.push({at:nowISO(),by:meName(),via:via||'manual',text:'Created'+(t.source.name?' from '+t.source.name:'')+(t.ownerId?' and assigned to '+pname(t.ownerId):'')});
+  state.tasks.push(t);
+  if(t.ownerId&&t.ownerId!==me())notify(t.ownerId,'assigned',t,meName()+' assigned you '+t.ref+' “'+t.title+'”'+(t.dueDate?' (due '+fmtD(t.dueDate)+')':'')+'.');
+  audit('Created '+t.ref+' “'+t.title+'” for '+pname(t.ownerId),via,t.id);
+  return t;
+}
+function matchPerson(name){
+  if(!name)return null;var n=String(name).toLowerCase().replace(/^@/,'').trim();if(!n)return null;
+  var ps=people();
+  return ps.find(function(p){return p.name.toLowerCase()===n||p.id===name;})||ps.find(function(p){return (p.email||'').toLowerCase()===n||(p.email||'').toLowerCase().split('@')[0]===n;})||ps.find(function(p){return p.name.toLowerCase().split(' ')[0]===n.split(' ')[0];})||ps.find(function(p){return p.name.toLowerCase().indexOf(n)>=0&&n.length>=3;})||null;
+}
+function ensurePerson(name,email){var p=matchPerson(name)||(email?matchPerson(email):null);if(p)return p;if(!name)return null;p={id:uid('p'),name:String(name).trim(),email:email||'',role:'',capacity:S().capacity,updatedAt:nowISO()};state.people.push(p);audit('Added person '+p.name,'system');return p;}
+function matchPriority(name){if(!name)return null;var n=String(name).toLowerCase();var ps=priorities();return ps.find(function(p){return p.id===name||p.name.toLowerCase()===n;})||ps.find(function(p){return p.name.toLowerCase().indexOf(n)>=0||n.indexOf(p.name.toLowerCase())>=0;})||null;}
+
+/* ============ COMMENTS ALGORITHM (@mentions + /commands) ============ */
+function findMentions(text){
+  var found=[];var low=' '+text.toLowerCase();
+  people().forEach(function(p){var parts=p.name.toLowerCase().split(/\s+/);var tokens=[parts.join(''),parts.join('.'),parts[0]];if((p.email||'').indexOf('@')>0)tokens.push(p.email.toLowerCase().split('@')[0]);
+    if(tokens.some(function(tk){return new RegExp('@'+tk.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![a-z])').test(low);}))found.push(p.id);});
+  return found;
+}
+function renderCommentText(text){var h=esc(text);people().forEach(function(p){var f=p.name.split(' ')[0];h=h.replace(new RegExp('@('+f+'(?: '+(p.name.split(' ')[1]||'zzzz')+')?)','gi'),'<span class="mention">@$1</span>');});return h.replace(/\n/g,'<br>');}
+function addComment(t,text,via){
+  text=String(text||'').trim();if(!text)return;
+  var applied=[];var lines=text.split('\n');var keep=[];
+  lines.forEach(function(line){var m=line.trim().match(/^\/(\w+)\s*(.*)$/);if(!m){keep.push(line);return;}
+    var cmd=m[1].toLowerCase(),arg=m[2].trim();
+    if(cmd==='done'||cmd==='complete'){updateTask(t,{status:'Done'},'comment');applied.push('marked Done');}
+    else if(cmd==='start'){updateTask(t,{status:'In progress'},'comment');applied.push('started');}
+    else if(cmd==='block'){updateTask(t,{status:'Blocked'},'comment');applied.push('blocked'+(arg?' ('+arg+')':''));if(arg)keep.push('Blocked: '+arg);}
+    else if(cmd==='unblock'){updateTask(t,{status:'In progress'},'comment');applied.push('unblocked');}
+    else if(cmd==='assign'||cmd==='reassign'){var p=matchPerson(arg);if(p){updateTask(t,{ownerId:p.id},'comment');applied.push('reassigned to '+p.name);}else applied.push('could not find “'+arg+'”');}
+    else if(cmd==='due'){var d=parseDateLoose(arg);if(d){updateTask(t,{dueDate:d},'comment');applied.push('due '+fmtD(d));}}
+    else if(cmd==='defer'){var d2=parseDateLoose(arg||'+14');updateTask(t,{status:'Deferred',dueDate:d2||t.dueDate},'comment');applied.push('deferred to '+fmtD(d2));}
+    else if(cmd==='impact'||cmd==='effort'){var ch={};ch[cmd]=clamp(arg,1,5);updateTask(t,ch,'comment');applied.push(cmd+' '+ch[cmd]);}
+    else if(cmd==='priority'){var pr=matchPriority(arg);if(pr){updateTask(t,{priorityId:pr.id},'comment');applied.push('priority '+pr.name);}}
+    else keep.push(line);
+  });
+  var body=keep.join('\n').trim();
+  var mentions=findMentions(body);
+  var c={id:uid('c'),at:nowISO(),by:meName(),byId:me(),text:body||('(update) '+applied.join(', ')),mentions:mentions,actions:applied,via:via||'manual'};
+  t.comments.push(c);touch(t);
+  mentions.forEach(function(pid){if(pid!==me())notify(pid,'mention',t,meName()+' mentioned you on '+t.ref+': “'+(body.length>120?body.slice(0,117)+'…':body)+'”');if(t.watchers.indexOf(pid)<0)t.watchers.push(pid);});
+  (t.watchers||[]).concat([t.ownerId]).filter(function(w,i,a){return w&&a.indexOf(w)===i&&w!==me()&&mentions.indexOf(w)<0;}).forEach(function(w){notify(w,'comment',t,meName()+' commented on '+t.ref+(applied.length?' ('+applied.join(', ')+')':'')+': “'+(body.slice(0,100))+'”');});
+  audit('Comment on '+t.ref+(applied.length?' – '+applied.join(', '):''),via||'comment',t.id);
+  return applied;
+}
+/* ============ AI LAYER (Gemini) ============ */
+function aiReady(){return !!(localStorage.getItem(LS_AI)||(conn.scriptUrl&&conn.serverAI));}
+function parseJSONLoose(txt){
+  if(typeof txt!=='string')return txt;
+  var s=txt.trim().replace(/^```(?:json)?/i,'').replace(/```$/,'').trim();
+  try{return JSON.parse(s);}catch(e){}
+  var a=s.indexOf('{'),b=s.lastIndexOf('}');if(a>=0&&b>a){try{return JSON.parse(s.slice(a,b+1));}catch(e2){}}
+  throw new Error('The AI reply was not valid JSON.');
+}
+async function callAI(prompt){
+  var key=localStorage.getItem(LS_AI);
+  if(!key&&conn.scriptUrl&&conn.serverAI){
+    var r0=await fetch(conn.scriptUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'ai',token:conn.syncToken||'',prompt:prompt,model:S().model})});
+    var j0=await r0.json();if(!j0.ok)throw new Error(j0.error||'Server AI failed');return parseJSONLoose(j0.text);
+  }
+  if(!key)throw new Error('NO_KEY');
+  var model=(S().model||'gemini-2.5-flash').trim();
+  var url='https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent';
+  var body=JSON.stringify({contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:{temperature:0.2,responseMimeType:'application/json'}});
+  var r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:body});
+  if(r.status===400||r.status===401||r.status===403){var r2=await fetch(url+'?key='+encodeURIComponent(key),{method:'POST',headers:{'Content-Type':'application/json'},body:body});if(r2.ok)r=r2;}
+  if(!r.ok){var tx=await r.text();throw new Error('AI service returned '+r.status+'. '+tx.slice(0,220));}
+  var j=await r.json();
+  var txt=((j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts)||[]).map(function(p){return p.text||'';}).join('');
+  if(!txt)throw new Error('The AI returned no content'+(j.promptFeedback&&j.promptFeedback.blockReason?' ('+j.promptFeedback.blockReason+')':'')+'.');
+  return parseJSONLoose(txt);
+}
+function ctxPack(limit){
+  var vs=vitalSet();
+  return {today:TODAY(),weekday:DOW[new Date().getDay()],actingUser:meName(),
+    settings:{staleDays:S().staleDays,vitalSharePct:S().vitalShare,defaultCapacity:S().capacity},
+    people:people().map(function(p){return {name:p.name,role:p.role,email:p.email,capacity:p.capacity||S().capacity,openTasks:openTasks().filter(function(t){return t.ownerId===p.id;}).length};}),
+    priorities:priorities().map(function(p){return {name:p.name,weight:p.weight,active:p.active!==false,description:p.description||''};}),
+    tasks:tasks().filter(function(t){return isOpen(t)||(t.completedAt&&diffDays(t.completedAt,TODAY())<=14);}).slice(0,limit||250).map(function(t){return {ref:t.ref,title:t.title,owner:pname(t.ownerId),status:t.status,due:t.dueDate,impact:t.impact,effort:t.effort,priority:(prio(t.priorityId)||{}).name||null,score:score(t),ageDays:ageDays(t),vitalFew:!!vs[t.id],alerts:alertsOf(t).map(function(a){return a.l;})};})};
+}
+var OPS_SPEC='Allowed operations (JSON objects):\n'+
+ '{"op":"update","ref":"T-0003","changes":{"title"?,"description"?,"ownerName"?,"dueDate"?:"YYYY-MM-DD","status"?:"Not started|In progress|Blocked|Deferred|Done","impact"?:1-5,"effort"?:1-5,"priorityName"?}}\n'+
+ '{"op":"create","task":{"title","description","ownerName","dueDate","impact","effort","priorityName"}}\n'+
+ '{"op":"comment","ref":"T-0003","text":"... may @mention people by first name"}\n'+
+ '{"op":"delete","ref":"T-0003"}  (ONLY when the user explicitly asks to delete/remove)\n'+
+ '{"op":"add_person","person":{"name","email","role","capacity"}}\n'+
+ '{"op":"update_person","name":"...","changes":{"email"?,"role"?,"capacity"?,"name"?}}\n'+
+ '{"op":"add_priority","priority":{"name","weight":1-5,"description"}}\n'+
+ '{"op":"update_priority","name":"...","changes":{"weight"?,"active"?,"name"?,"description"?}}\n'+
+ 'Every op may include "reason" (short). Use only refs, people and priority names that exist unless you create them first in the same list.';
+function agentPrompt(instruction){
+  return 'You are FocusIQ, the agentic task-operations assistant for Impactful (Powered by LRMG). You apply the Pareto principle: 20% of tasks (the "vital few") drive 80% of impact. Focus score = impact x priority weight x urgency / sqrt(effort).\n'+
+  'The user gives an instruction or asks a question in plain English. Translate instructions into precise operations on the task register. Fix mistakes the user describes (wrong owner, wrong date, duplicate tasks, typos) via operations. Resolve relative dates against today. If the user asks a question (e.g. where to focus, who is overloaded, what to defer), answer concisely in "answer" and propose operations only where they clearly help. Never invent refs.\n'+
+  OPS_SPEC+'\n'+
+  'Return ONLY JSON: {"answer":"short plain-English reply, may use - bullet lines","operations":[...]}\n\n'+
+  'DATA:\n'+JSON.stringify(ctxPack())+'\n\nUSER INSTRUCTION:\n'+instruction;
+}
+function briefPrompt(focusNote){
+  return 'Act as a chief-of-staff for the Impactful Exco. Apply the Pareto principle strictly: identify the vital few tasks that will create most impact against the weighted strategic priorities, the trivial many that should be deferred, delegated or dropped, and capacity risks per person. Be specific, use task refs, be brief and decisive.'+(focusNote?'\nSPECIAL FOCUS: '+focusNote:'')+'\n'+
+  'Return ONLY JSON: {"headline":"one sentence","focus":[{"ref","why","nextAction"}] (max 6),"defer":[{"ref","why","newDueDate":"YYYY-MM-DD"}] (max 6),"reassign":[{"ref","toName","why"}] (max 4),"risks":[{"ref":null|"T-..","text"}] (max 5),"people":[{"name","load":"over|ok|under","advice"}]}\n\nDATA:\n'+JSON.stringify(ctxPack());
+}
+function extractPrompt(text,meta){
+  var existing=openTasks().slice(0,150).map(function(t){return {ref:t.ref,title:t.title,owner:pname(t.ownerId)};});
+  return 'You are the FocusIQ task-extraction agent for Impactful (Powered by LRMG). Today is '+TODAY()+' ('+DOW[new Date().getDay()]+'). Source type: '+meta.type+'; source name: "'+meta.name+'"'+(meta.date?'; meeting/document date: '+meta.date:'')+'.\n'+
+  'Extract every concrete action item, commitment, decision-follow-up or task (NOT general discussion). Assign each to an owner: prefer exact team names; if a person outside the team is clearly responsible, use the name as written; if nobody is named, use "" and set ownerConfidence low. Resolve relative dates ("by Friday", "next week", "end of month") against the meeting/document date if given, else today. Score impact 1-5 (business value against the priorities) and effort 1-5. Map to the best-fitting priority by exact name or null. If a task duplicates an existing open task, set "duplicateOf" to that ref.\n'+
+  'TEAM: '+JSON.stringify(people().map(function(p){return {name:p.name,role:p.role};}))+'\nPRIORITIES: '+JSON.stringify(priorities().map(function(p){return {name:p.name,weight:p.weight};}))+'\nEXISTING OPEN TASKS: '+JSON.stringify(existing)+'\n'+
+  'Return ONLY JSON: {"summary":"2-3 sentence summary of the source","meetingDate":"YYYY-MM-DD"|null,"tasks":[{"title":"imperative, max 90 chars","description":"1-2 sentences context","owner":"","ownerConfidence":0-1,"dueDate":"YYYY-MM-DD"|null,"impact":1-5,"effort":1-5,"priority":"name"|null,"quote":"short verbatim snippet from the source, max 160 chars","duplicateOf":null}]}\n\nSOURCE:\n"""\n'+text.slice(0,90000)+'\n"""';
+}
+
+/* ============ AGENT OPERATIONS ============ */
+function describeOp(op){
+  var t=op.ref?taskByRef(op.ref):null;var lbl=t?'<span class="ref">'+esc(t.ref)+'</span> '+esc(t.title):'<span class="ref">'+esc(op.ref||'')+'</span>';
+  switch(op.op){
+    case 'update':var c=op.changes||{};return 'Update '+lbl+': '+Object.keys(c).map(function(k){return '<b>'+esc(k.replace('Name',''))+'</b> → '+esc(k==='dueDate'?fmtD(c[k]):c[k]);}).join(', ');
+    case 'create':var k2=op.task||{};return 'Create task “'+esc(k2.title)+'” for <b>'+esc(k2.ownerName||'unassigned')+'</b>'+(k2.dueDate?' due '+fmtD(k2.dueDate):'')+(k2.priorityName?' · '+esc(k2.priorityName):'');
+    case 'comment':return 'Comment on '+lbl+': “'+esc(op.text)+'”';
+    case 'delete':return '<span style="color:var(--red)">Delete</span> '+lbl;
+    case 'add_person':return 'Add person <b>'+esc((op.person||{}).name)+'</b>';
+    case 'update_person':return 'Update person <b>'+esc(op.name)+'</b>: '+esc(JSON.stringify(op.changes||{}));
+    case 'add_priority':return 'Add priority <b>'+esc((op.priority||{}).name)+'</b> (weight '+esc((op.priority||{}).weight)+')';
+    case 'update_priority':return 'Update priority <b>'+esc(op.name)+'</b>: '+esc(JSON.stringify(op.changes||{}));
+    default:return 'Unknown operation '+esc(op.op);
+  }
+}
+function snapshot(){return JSON.stringify({people:state.people,priorities:state.priorities,tasks:state.tasks});}
+function pushUndo(label){ui.undo.push({label:label,snap:snapshot()});if(ui.undo.length>15)ui.undo.shift();}
+function undoLast(){var u=ui.undo.pop();if(!u){toast('Nothing to undo');return;}var s=JSON.parse(u.snap);var stamp=nowISO();
+  ['people','priorities','tasks'].forEach(function(k){var restored=s[k];var ids={};restored.forEach(function(r){ids[r.id]=1;r.updatedAt=stamp;});state[k].forEach(function(cur){if(!ids[cur.id]){cur.deleted=true;cur.updatedAt=stamp;restored.push(cur);}});state[k]=restored;});
+  audit('Undid: '+u.label,'manual');save();render();toast('Undone: '+u.label);}
+function mapTaskChanges(c){
+  var out={};
+  if(c.title!=null)out.title=String(c.title);
+  if(c.description!=null)out.description=String(c.description);
+  if(c.ownerName!=null||c.owner!=null){var p=ensurePerson(c.ownerName||c.owner);out.ownerId=p?p.id:'';}
+  if(c.dueDate!==undefined)out.dueDate=c.dueDate?parseDateLoose(c.dueDate):null;
+  if(c.status&&STATUSES.indexOf(c.status)>=0)out.status=c.status;
+  if(c.impact!=null)out.impact=clamp(c.impact,1,5);
+  if(c.effort!=null)out.effort=clamp(c.effort,1,5);
+  if(c.priorityName!=null||c.priority!=null){var pr=matchPriority(c.priorityName||c.priority);out.priorityId=pr?pr.id:'';}
+  return out;
+}
+function applyOps(ops,via,label){
+  pushUndo(label||'agent changes');var n=0;var errs=[];
+  ops.forEach(function(op){
+    try{
+      var t=op.ref?taskByRef(op.ref):null;
+      if(op.op==='update'&&t){n+=updateTask(t,mapTaskChanges(op.changes||{}),via)?1:0;if(op.reason)t.history.push({at:nowISO(),by:'FocusIQ agent',via:via,text:'Reason: '+op.reason});}
+      else if(op.op==='create'){var k=op.task||{};var p=ensurePerson(k.ownerName||k.owner);var pr=matchPriority(k.priorityName||k.priority);createTask({title:k.title,description:k.description,ownerId:p?p.id:'',dueDate:k.dueDate?parseDateLoose(k.dueDate):null,impact:k.impact,effort:k.effort,priorityId:pr?pr.id:'',source:{type:'agent',name:'FocusIQ agent'}},via);n++;}
+      else if(op.op==='comment'&&t){addComment(t,op.text,via);n++;}
+      else if(op.op==='delete'&&t){t.deleted=true;touch(t);audit('Deleted '+t.ref+' “'+t.title+'”',via,t.id);n++;}
+      else if(op.op==='add_person'){var pp=op.person||{};if(!matchPerson(pp.name)){state.people.push({id:uid('p'),name:pp.name,email:pp.email||'',role:pp.role||'',capacity:+pp.capacity||S().capacity,updatedAt:nowISO()});audit('Added person '+pp.name,via);n++;}}
+      else if(op.op==='update_person'){var pe=matchPerson(op.name);if(pe){Object.assign(pe,op.changes||{});touch(pe);audit('Updated person '+pe.name,via);n++;}}
+      else if(op.op==='add_priority'){var q=op.priority||{};state.priorities.push({id:uid('pr'),name:q.name,weight:clamp(q.weight||3,1,5),description:q.description||'',active:true,createdAt:nowISO(),updatedAt:nowISO()});audit('Added priority '+q.name,via);n++;}
+      else if(op.op==='update_priority'){var pq=matchPriority(op.name);if(pq){var ch=op.changes||{};if(ch.weight!=null)ch.weight=clamp(ch.weight,1,5);Object.assign(pq,ch);touch(pq);audit('Updated priority '+pq.name,via);n++;}}
+      else errs.push(op.ref||op.op);
+    }catch(e){errs.push((op.ref||op.op)+': '+e.message);}
+  });
+  save();render();
+  toast(n+' change(s) applied'+(errs.length?' · skipped '+errs.length:''),true);
+  return n;
+}
+function previewOps(title,answerHtml,ops,via){
+  var html=(answerHtml?'<div class="callout">'+answerHtml+'</div>':'');
+  if(ops&&ops.length){html+='<h3>Proposed changes ('+ops.length+')</h3><p class="small muted">Untick anything you do not want. Every change is logged and can be undone.</p>'+ops.map(function(op,i){return '<label class="op"><input type="checkbox" data-opi="'+i+'" checked><div>'+describeOp(op)+(op.reason?'<div class="small muted">'+esc(op.reason)+'</div>':'')+'</div></label>';}).join('');}
+  else if(!answerHtml){html+='<p>No changes were proposed.</p>';}
+  openModal(title,html,ops&&ops.length?[{label:'Cancel',act:'closeModal'},{label:'Apply selected',cls:'teal',fn:function(){var sel=$$('[data-opi]').filter(function(c){return c.checked;}).map(function(c){return ops[+c.dataset.opi];});closeModal();if(sel.length)applyOps(sel,via||'agent','agent: '+title);}}]:[{label:'Close',act:'closeModal'}]);
+}
+function mdLite(s){var lines=esc(s||'').split('\n');var out='',inList=false;lines.forEach(function(l){var m=l.match(/^\s*[-*•]\s+(.*)/);if(m){if(!inList){out+='<ul>';inList=true;}out+='<li>'+m[1]+'</li>';}else{if(inList){out+='</ul>';inList=false;}if(l.trim())out+='<p>'+l+'</p>';}});if(inList)out+='</ul>';return out.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\b(T-\d{4})\b/g,'<span class="ref">$1</span>');}
+/* rule-based fallback when no AI key is set */
+function ruleAgent(text){
+  var ops=[];var s=text.trim();var m;var refs=(s.match(/T-\d{1,4}/gi)||[]).map(function(r){var n=r.replace(/\D/g,'');return 'T-'+n.padStart(4,'0');});
+  if(/^(add|new|create)\s+(a\s+)?task/i.test(s)){var body=s.replace(/^(add|new|create)\s+(a\s+)?task[:\s]*/i,'');var due=null,own='';
+    if((m=body.match(/\s+(?:by|due)\s+(.+)$/i))){due=parseDateLoose(m[1]);body=body.slice(0,m.index);}
+    if((m=body.match(/\s+for\s+@?([A-Za-z]+(?:\s[A-Z][a-z]+)?)$/))){own=m[1];body=body.slice(0,m.index);}
+    ops.push({op:'create',task:{title:body.trim(),ownerName:own,dueDate:due,impact:3,effort:3}});return ops;}
+  refs.forEach(function(ref){
+    if(/\b(complete|completed|close|done|finish)/i.test(s))ops.push({op:'update',ref:ref,changes:{status:'Done'}});
+    if((m=s.match(/(?:re)?assign\w*.*?\bto\s+@?([A-Za-z]+(?:\s[A-Z][a-z]+)?)/i)))ops.push({op:'update',ref:ref,changes:{ownerName:m[1].replace(/\s+(and|by|due|to|on|from)$/i,'')}});
+    if((m=s.match(/(?:due|move|push|deadline|date)\b.*?\b(?:to|by|for)\s+([\w\s\/\-+]+?)(?:\s+and\b|$)/i))){var d=parseDateLoose(m[1]);if(d)ops.push({op:'update',ref:ref,changes:{dueDate:d}});}
+    if(/\bdefer/i.test(s))ops.push({op:'update',ref:ref,changes:{status:'Deferred',dueDate:addDays(TODAY(),14)}});
+    if(/\bblock/i.test(s))ops.push({op:'update',ref:ref,changes:{status:'Blocked'}});
+    if(/\b(delete|remove)\b/i.test(s))ops.push({op:'delete',ref:ref});
+    if((m=s.match(/impact\s*(?:to\s*)?(\d)/i)))ops.push({op:'update',ref:ref,changes:{impact:+m[1]}});
+    if((m=s.match(/effort\s*(?:to\s*)?(\d)/i)))ops.push({op:'update',ref:ref,changes:{effort:+m[1]}});
+  });
+  return ops;
+}
+async function runAgent(text){
+  text=(text||'').trim();if(!text)return;
+  var btn=$('#agentGo');btn.disabled=true;btn.innerHTML='<span class="spinner"></span>';
+  try{
+    if(aiReady()){
+      var res=await callAI(agentPrompt(text));
+      previewOps('FocusIQ agent',mdLite(res.answer||''),Array.isArray(res.operations)?res.operations:[],'agent');
+      audit('Agent asked: “'+text.slice(0,140)+'”','agent');save(true);
+    }else{
+      var ops=ruleAgent(text);
+      if(ops.length)previewOps('FocusIQ (rule mode)','<p>AI is not connected, so I used simple rules. Add your AI key in Settings for full plain-English control.</p>',ops,'agent');
+      else openModal('Connect AI for plain-English control','<p>Without an AI key I can only follow simple commands such as:</p><ul><li><code>complete T-0003</code></li><li><code>reassign T-0004 to Noel and move due to Friday</code></li><li><code>add task Draft ICB proposal for Sandile by 15 Dec</code></li><li><code>defer T-0009</code></li></ul><p>Add your Gemini key in <b>Settings</b> to unlock questions like “where should we focus?” and bulk fixes.</p>',[{label:'Open Settings',cls:'primary',fn:function(){closeModal();go('settings');}},{label:'Close',act:'closeModal'}]);
+    }
+  }catch(e){
+    if(e.message==='NO_KEY'){go('settings');toast('Add your AI key first');}else openModal('The agent hit a problem','<div class="callout red">'+esc(e.message)+'</div><p class="small">Check the AI key and model in Settings, then try again.</p>',[{label:'Close',act:'closeModal'}]);
+  }finally{btn.disabled=false;btn.textContent='Run';}
+}
+
+/* ============ NAVIGATOR BRIEF ============ */
+function heuristicBrief(focusNote){
+  var vital=vitalFew();var r=ranked();var vs=vitalSet();var defer=[],reassign=[],risks=[],ppl=[];
+  people().forEach(function(p){
+    var mine=r.filter(function(t){return t.ownerId===p.id;});var cap=+p.capacity||S().capacity;
+    var load=mine.length>cap?'over':mine.length<Math.ceil(cap/3)?'under':'ok';
+    ppl.push({name:p.name,load:load,advice:load==='over'?'Carrying '+mine.length+' open tasks vs capacity '+cap+'. Defer or hand off the lowest-scoring ones.':load==='under'?'Has room – can absorb hand-offs.':'Balanced ('+mine.length+'/'+cap+').'});
+    if(load==='over'){mine.filter(function(t){return !vs[t.id];}).slice(-(mine.length-cap)).forEach(function(t){defer.push({ref:t.ref,why:'Low focus score ('+score(t)+') while '+first(p.id)+' is over capacity.',newDueDate:addDays(t.dueDate&&t.dueDate>TODAY()?t.dueDate:TODAY(),14)});});}
+  });
+  r.filter(function(t){return !vs[t.id]&&valueOf(t)<=4&&(dueIn(t)!=null&&dueIn(t)<=10);}).slice(0,4).forEach(function(t){if(!defer.some(function(d){return d.ref===t.ref;}))defer.push({ref:t.ref,why:'Trivial-many task (value '+valueOf(t)+') competing for time with the vital few.',newDueDate:addDays(TODAY(),21)});});
+  var under=ppl.filter(function(p){return p.load==='under';});
+  vital.forEach(function(t){if(t.status==='Blocked')risks.push({ref:t.ref,text:'Vital task is blocked – unblock it first.'});else if(dueIn(t)!=null&&dueIn(t)<0)risks.push({ref:t.ref,text:'Vital task is '+(-dueIn(t))+' days overdue.'});else if(!t.ownerId)risks.push({ref:t.ref,text:'Vital task has no owner.'});});
+  openTasks().filter(function(t){return ageDays(t)>=S().staleDays&&!vs[t.id];}).slice(0,3).forEach(function(t){risks.push({ref:t.ref,text:'Open '+ageDays(t)+' days without closing – decide: do, defer or drop.'});});
+  var over=ppl.filter(function(p){return p.load==='over';});
+  if(over.length&&under.length){var src=r.filter(function(t){return over.some(function(o){return pname(t.ownerId)===o.name;})&&!vs[t.id];})[0];if(src)reassign.push({ref:src.ref,toName:under[0].name,why:'Balance load: '+under[0].name+' has capacity.'});}
+  var tot=r.reduce(function(a,t){return a+score(t);},0),vit=vital.reduce(function(a,t){return a+score(t);},0);
+  return {headline:vital.length+' vital task(s) ('+Math.round(vital.length/Math.max(1,r.length)*100)+'% of open work) carry '+Math.round(vit/Math.max(1,tot)*100)+'% of the focus value. Protect them first.'+(focusNote?' '+focusNote:''),
+    focus:vital.slice(0,6).map(function(t){return {ref:t.ref,why:whyText(t),nextAction:t.status==='Blocked'?'Remove the blocker today.':(dueIn(t)!=null&&dueIn(t)<0)?'Overdue: agree a recovery date with '+first(t.ownerId)+' today.':t.status==='Not started'?'Start it this week and agree the first deliverable.':'Drive it to done by '+fmtD(t.dueDate)+'.'};}),
+    defer:defer.slice(0,6),reassign:reassign,risks:risks.slice(0,5),people:ppl,mode:'rules'};
+}
+async function generateBrief(focusNote){
+  ui.brief={loading:true};render();
+  try{ui.brief=aiReady()?await callAI(briefPrompt(focusNote)):heuristicBrief(focusNote);ui.brief.at=nowISO();if(!ui.brief.mode)ui.brief.mode='ai';}
+  catch(e){ui.brief=heuristicBrief(focusNote);ui.brief.at=nowISO();ui.brief.error=e.message==='NO_KEY'?'':e.message;}
+  render();
+}
+function briefOps(){var b=ui.brief||{};var ops=[];(b.defer||[]).forEach(function(d){if(taskByRef(d.ref))ops.push({op:'update',ref:d.ref,changes:{status:'Deferred',dueDate:d.newDueDate||addDays(TODAY(),14)},reason:d.why});});(b.reassign||[]).forEach(function(r){if(taskByRef(r.ref))ops.push({op:'update',ref:r.ref,changes:{ownerName:r.toName},reason:r.why});});return ops;}
+/* ============ SYNC (Google Apps Script + Sheets) ============ */
+function setSync(text,cls){var p=$('#syncPill');p.textContent=text;p.className='pill '+(cls||'');}
+function mergeArr(local,remote){var map={};(local||[]).forEach(function(x){map[x.id]=x;});(remote||[]).forEach(function(r){var l=map[r.id];if(!l||String(r.updatedAt||'')>String(l.updatedAt||''))map[r.id]=r;});return Object.keys(map).map(function(k){return map[k];});}
+function mergeIn(remote){
+  if(!remote)return;
+  ['people','priorities','tasks','notifications','audit'].forEach(function(k){state[k]=mergeArr(state[k],remote[k]);});
+  state.tasks.sort(function(a,b){return String(a.ref).localeCompare(String(b.ref));});
+  state.notifications.sort(function(a,b){return String(b.at).localeCompare(String(a.at));});
+  state.audit.sort(function(a,b){return String(b.at).localeCompare(String(a.at));});
+  if(remote.settings&&String(remote.settings.updatedAt||'')>String(state.settings.updatedAt||''))state.settings=Object.assign(defaultSettings(),remote.settings);
+}
+async function pullRemote(silent){
+  if(!conn.scriptUrl){if(!silent)toast('Add the Apps Script URL in Settings first');return;}
+  setSync('Syncing…');
+  try{var r=await fetch(conn.scriptUrl+(conn.scriptUrl.indexOf('?')>0?'&':'?')+'action=load&token='+encodeURIComponent(conn.syncToken||''));var j=await r.json();
+    if(!j.ok)throw new Error(j.error||'load failed');mergeIn(j.state);save(true);runAlertEngine();render();setSync('Synced '+fmtDT(nowISO()).split(' ').pop(),'ok');if(!silent)toast('Pulled latest from the shared register');}
+  catch(e){setSync('Offline · local copy','warn');if(!silent)toast('Sync failed: '+e.message);}
+}
+async function pushRemote(){
+  if(!conn.scriptUrl)return;setSync('Saving…');
+  try{var r=await fetch(conn.scriptUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'save',token:conn.syncToken||'',state:state})});var j=await r.json();
+    if(!j.ok)throw new Error(j.error||'save failed');if(j.state){mergeIn(j.state);localStorage.setItem(LS_KEY,JSON.stringify(state));}setSync('Synced '+fmtDT(nowISO()).split(' ').pop(),'ok');}
+  catch(e){setSync('Offline · saved locally','warn');}
+}
+async function serverAction(action){
+  if(!conn.scriptUrl){openModal('Connect the shared backend first','<p>Automatic emails are sent by the Google Apps Script backend. Follow the setup guide, then paste the Web App URL in Settings.</p>',[{label:'Open Settings',cls:'primary',fn:function(){closeModal();go('settings');}}]);return;}
+  try{await pushRemote();var r=await fetch(conn.scriptUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:action,token:conn.syncToken||''})});var j=await r.json();if(!j.ok)throw new Error(j.error);toast((j.sent||0)+' email(s) sent');pullRemote(true);}catch(e){toast('Could not send: '+e.message);}
+}
+
+/* ============ FILE INGEST ============ */
+function cleanTranscript(t){
+  return t.replace(/^WEBVTT.*$/m,'').replace(/^\d+\s*$/gm,'').replace(/^\d\d:\d\d[:.\d]*\s*-->\s*[\d:.]+.*$/gm,'').replace(/<v\s+([^>]+)>/g,'$1: ').replace(/<\/v>/g,'').replace(/\n{3,}/g,'\n\n').trim();
+}
+async function fileToPayload(file){
+  var n=file.name.toLowerCase();
+  if(/\.(txt|md|vtt|srt)$/.test(n))return {kind:'text',type:/vtt|srt/.test(n)?'transcript':'document',text:cleanTranscript(await file.text())};
+  if(/\.docx$/.test(n)){if(typeof mammoth==='undefined')throw new Error('The Word reader did not load. Check your internet connection and refresh.');var r=await mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()});var txt=r.value||'';return {kind:'text',type:/transcript|minutes|meeting/i.test(n)||/\d\d:\d\d/.test(txt.slice(0,600))?'transcript':'word',text:txt};}
+  if(/\.(xlsx|xls|csv)$/.test(n)){if(typeof XLSX==='undefined')throw new Error('The Excel reader did not load. Check your internet connection and refresh.');var wb=XLSX.read(await file.arrayBuffer(),{type:'array',cellDates:true});return {kind:'sheet',type:'excel',wb:wb};}
+  if(/\.pdf$/.test(n)){if(typeof pdfjsLib==='undefined')throw new Error('The PDF reader did not load. Check your internet connection and refresh.');pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';var pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;var out='';for(var i=1;i<=pdf.numPages;i++){var pg=await pdf.getPage(i);var c=await pg.getTextContent();out+=c.items.map(function(x){return x.str;}).join(' ')+'\n';}return {kind:'text',type:'pdf',text:out};}
+  throw new Error('Unsupported file type. Use .docx, .xlsx, .csv, .pdf, .txt or .vtt');
+}
+function sheetRows(wb){
+  for(var i=0;i<wb.SheetNames.length;i++){var ws=wb.Sheets[wb.SheetNames[i]];var rows=XLSX.utils.sheet_to_json(ws,{defval:'',raw:false,dateNF:'yyyy-mm-dd'});if(rows.length)return {name:wb.SheetNames[i],rows:rows,csv:XLSX.utils.sheet_to_csv(ws)};}
+  return {name:'',rows:[],csv:''};
+}
+function detectCols(rows){
+  var keys=Object.keys(rows[0]||{});function f(re){return keys.find(function(k){return re.test(k);});}
+  return {title:f(/^(task|action|action item|item|activity|deliverable|to ?do|what)/i)||f(/task|action|activity|deliverable/i),owner:f(/owner|assign|responsible|who|person|lead/i),due:f(/due|deadline|by when|target date|end date|date/i),priority:f(/priority|goal|theme|workstream|objective/i),status:f(/status|state|progress/i),desc:f(/desc|detail|note|comment|context/i),impact:f(/impact|value/i),effort:f(/effort|size/i)};
+}
+function normStatus(s){s=String(s||'').toLowerCase();if(/done|complete|closed|finished/.test(s))return 'Done';if(/progress|ongoing|started|wip/.test(s))return 'In progress';if(/block|stuck|hold/.test(s))return 'Blocked';if(/defer|later|parked/.test(s))return 'Deferred';return 'Not started';}
+function heuristicExtract(text){
+  var out=[];var lines=text.split(/\n|(?<=[.!?])\s+(?=[A-Z])/);
+  var cue=/\b(action|to do|todo|follow[- ]?up|will|i'll|we'll|needs? to|must|should|owner|by (mon|tue|wed|thu|fri|next|end|\d))/i;
+  lines.forEach(function(l){var s=l.trim();if(s.length<12||s.length>400||!cue.test(s))return;
+    var owner='';var m=s.match(/^([A-Z][a-z]+(?:\s[A-Z][a-z]+)?)\s*[:\-–]/);if(m)owner=m[1];
+    if(!owner){var mm=s.match(/\b([A-Z][a-z]+)\s+(?:will|to|needs to|must|should)\b/);if(mm&&matchPerson(mm[1]))owner=mm[1];}
+    var due=null;var dm=s.match(/\bby\s+((?:next\s+)?[A-Za-z]+day|tomorrow|next week|end of month|\d{1,2}\s+[A-Za-z]{3,9}|\d{4}-\d\d-\d\d)/i);if(dm)due=parseDateLoose(dm[1]);
+    var title=s.replace(/^([A-Z][a-z]+(?:\s[A-Z][a-z]+)?)\s*[:\-–]\s*/,'').replace(/^(action( item)?|to ?do|follow[- ]?up)\s*[:\-–]\s*/i,'');
+    out.push({title:title.slice(0,110),description:'',owner:owner,ownerConfidence:owner?0.6:0.1,dueDate:due,impact:3,effort:3,priority:null,quote:s.slice(0,160)});});
+  return out.slice(0,60);
+}
+async function ingestFile(file){
+  var meta={name:file.name,type:'document',date:$('#capDate')?$('#capDate').value:''};
+  setCapStatus('<span class="spinner"></span> Reading '+esc(file.name)+'…');
+  try{
+    var p=await fileToPayload(file);meta.type=p.type;
+    if(p.kind==='sheet'){
+      var sh=sheetRows(p.wb);var cols=detectCols(sh.rows);
+      if(cols.title&&sh.rows.length){
+        var rows=sh.rows.filter(function(r){return String(r[cols.title]).trim();}).map(function(r){return {title:String(r[cols.title]).trim().slice(0,200),description:cols.desc?String(r[cols.desc]):'',owner:cols.owner?String(r[cols.owner]).trim():'',ownerConfidence:1,dueDate:cols.due?parseDateLoose(r[cols.due]):null,impact:cols.impact?clamp(r[cols.impact],1,5):3,effort:cols.effort?clamp(r[cols.effort],1,5):3,priority:cols.priority?String(r[cols.priority]):null,status:cols.status?normStatus(r[cols.status]):'Not started',quote:'Row from sheet “'+sh.name+'”'};});
+        meta.summary='Mapped '+rows.length+' rows from sheet “'+sh.name+'” using columns: '+Object.keys(cols).filter(function(k){return cols[k];}).map(function(k){return k+' = '+cols[k];}).join(', ')+'.';
+        stageImport(rows,meta,true);return;
+      }
+      p={kind:'text',type:'excel',text:sh.csv};
+    }
+    await extractFromText(p.text,meta);
+  }catch(e){setCapStatus('<span style="color:var(--red)">'+esc(e.message)+'</span>');}
+}
+async function extractFromText(text,meta){
+  if(!text||text.trim().length<10){setCapStatus('<span style="color:var(--red)">No readable text found.</span>');return;}
+  if(aiReady()){
+    setCapStatus('<span class="spinner"></span> The AI is reading '+esc(meta.name)+' and assigning tasks…');
+    try{var res=await callAI(extractPrompt(text,meta));meta.summary=res.summary||'';if(res.meetingDate)meta.date=res.meetingDate;stageImport(res.tasks||[],meta,false);return;}
+    catch(e){if(e.message!=='NO_KEY'){setCapStatus('<span style="color:var(--red)">AI extraction failed ('+esc(e.message)+'). Falling back to rule-based extraction.</span>');}}
+  }
+  var rows=heuristicExtract(text);meta.summary='Rule-based extraction (AI not connected): '+rows.length+' candidate action lines found. Review carefully.';stageImport(rows,meta,false);
+}
+function stageImport(rows,meta,fromSheet){
+  ui.importMeta=meta;
+  ui.importRows=rows.map(function(r){var p=matchPerson(r.owner);var pr=matchPriority(r.priority);var dup=r.duplicateOf&&taskByRef(r.duplicateOf)?r.duplicateOf:null;
+    if(!dup){var tl=String(r.title||'').toLowerCase();var d=openTasks().find(function(t){return t.title.toLowerCase()===tl;});if(d)dup=d.ref;}
+    return {include:!dup,title:r.title||'',description:r.description||'',ownerId:p?p.id:'',ownerRaw:p?'':(r.owner||''),dueDate:r.dueDate?parseDateLoose(r.dueDate):null,impact:clamp(r.impact||3,1,5),effort:clamp(r.effort||3,1,5),priorityId:pr?pr.id:'',status:r.status||'Not started',quote:r.quote||'',conf:r.ownerConfidence==null?1:r.ownerConfidence,dup:dup};});
+  setCapStatus('');render();
+  var el=$('#importReview');if(el)el.scrollIntoView({behavior:'smooth'});
+}
+function setCapStatus(h){var el=$('#capStatus');if(el)el.innerHTML=h;}
+function commitImport(){
+  var rows=ui.importRows||[];var meta=ui.importMeta||{};var n=0;pushUndo('import '+meta.name);
+  rows.forEach(function(r){if(!r.include||!r.title.trim())return;var owner=r.ownerId;
+    if(!owner&&r.ownerRaw){var p=ensurePerson(r.ownerRaw);owner=p?p.id:'';}
+    var t=createTask({title:r.title,description:r.description,ownerId:owner,dueDate:r.dueDate,impact:r.impact,effort:r.effort,priorityId:r.priorityId,status:r.status,source:{type:meta.type||'document',name:meta.name||'Import'},quote:r.quote},'import');
+    if(t.status==='Done')t.completedAt=nowISO();n++;});
+  audit('Imported '+n+' task(s) from '+(meta.name||'upload'),'import');
+  ui.importRows=null;ui.importMeta=null;runAlertEngine();save();go('tasks');toast(n+' task(s) assigned and tracked',true);
+}
+/* ============ CHARTS (inline SVG) ============ */
+function paretoChart(){
+  var r=ranked().slice(0,30);if(!r.length)return '<p class="muted">No open tasks yet.</p>';
+  var W=680,H=250,L=36,B=46,T=14,Rr=36;var tot=ranked().reduce(function(a,t){return a+score(t);},0)||1;var mx=Math.max.apply(null,r.map(score))||1;
+  var bw=(W-L-Rr)/r.length;var vs=vitalSet();var cum=0;var pts=[];var bars='';
+  r.forEach(function(t,i){var h=(score(t)/mx)*(H-T-B);var x=L+i*bw;cum+=score(t);var cy=T+(1-cum/tot)*(H-T-B);pts.push((x+bw/2).toFixed(1)+','+cy.toFixed(1));
+    bars+='<g data-open="'+t.id+'" style="cursor:pointer"><rect x="'+(x+2).toFixed(1)+'" y="'+(H-B-h).toFixed(1)+'" width="'+Math.max(2,bw-4).toFixed(1)+'" height="'+h.toFixed(1)+'" rx="3" fill="'+(vs[t.id]?'#00a29a':'#c5cee3')+'"><title>'+esc(t.ref+' '+t.title+' · score '+score(t))+'</title></rect>'+
+    (r.length<=18?'<text x="'+(x+bw/2).toFixed(1)+'" y="'+(H-B+14)+'" font-size="9" text-anchor="end" transform="rotate(-40 '+(x+bw/2).toFixed(1)+' '+(H-B+14)+')" fill="#667092">'+esc(t.ref)+'</text>':'')+'</g>';});
+  var y80=T+0.2*(H-T-B);
+  return '<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Pareto chart of focus value">'+
+   '<line x1="'+L+'" y1="'+(H-B)+'" x2="'+(W-Rr)+'" y2="'+(H-B)+'" stroke="#e1e5ef"/>'+bars+
+   '<line x1="'+L+'" y1="'+y80+'" x2="'+(W-Rr)+'" y2="'+y80+'" stroke="#ffcc00" stroke-width="2" stroke-dasharray="5 4"/><text x="'+(W-Rr+4)+'" y="'+(y80+4)+'" font-size="10" fill="#8a6100">80%</text>'+
+   '<polyline fill="none" stroke="#283572" stroke-width="2.5" points="'+pts.join(' ')+'"/>'+
+   '<text x="'+(W-Rr+4)+'" y="'+(T+4)+'" font-size="10" fill="#283572">100%</text><text x="4" y="'+(T+8)+'" font-size="10" fill="#667092">score</text></svg>'+
+   '<div class="legend"><span><i style="background:#00a29a"></i>Vital few</span><span><i style="background:#c5cee3"></i>Trivial many</span><span><i style="background:#283572"></i>Cumulative share of focus value</span></div>';
+}
+function workloadChart(){
+  var ps=people();var vs=vitalSet();var rows=ps.map(function(p){var mine=openTasks().filter(function(t){return t.ownerId===p.id&&t.status!=='Deferred';});return {p:p,v:mine.filter(function(t){return vs[t.id];}).length,o:mine.filter(function(t){return !vs[t.id];}).length,late:mine.filter(function(t){return dueIn(t)!=null&&dueIn(t)<0;}).length,cap:+p.capacity||S().capacity};}).filter(function(r){return r.v+r.o>0||r.cap;});
+  var un=openTasks().filter(function(t){return !t.ownerId;}).length;if(un)rows.push({p:{name:'Unassigned',id:''},v:0,o:un,late:0,cap:0});
+  var mx=Math.max.apply(null,rows.map(function(r){return Math.max(r.v+r.o,r.cap);}).concat([1]));var W=520,rh=28,L=130,H=rows.length*rh+10;
+  return '<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Workload by person">'+rows.map(function(r,i){var y=5+i*rh;var sc=(W-L-40)/mx;var wv=r.v*sc,wo=r.o*sc;
+    return '<text x="'+(L-8)+'" y="'+(y+15)+'" font-size="11" text-anchor="end" fill="#1c2340">'+esc(r.p.name)+'</text><rect x="'+L+'" y="'+(y+3)+'" width="'+wv.toFixed(1)+'" height="16" fill="#00a29a" rx="3"/><rect x="'+(L+wv).toFixed(1)+'" y="'+(y+3)+'" width="'+wo.toFixed(1)+'" height="16" fill="#3459a4" rx="3"/>'+
+    (r.cap?'<line x1="'+(L+r.cap*sc).toFixed(1)+'" x2="'+(L+r.cap*sc).toFixed(1)+'" y1="'+y+'" y2="'+(y+22)+'" stroke="#ffcc00" stroke-width="3"/>':'')+
+    '<text x="'+(L+wv+wo+6).toFixed(1)+'" y="'+(y+15)+'" font-size="11" fill="#667092">'+(r.v+r.o)+(r.late?' · <tspan fill="#d64545">'+r.late+' late</tspan>':'')+'</text>';}).join('')+'</svg>'+
+   '<div class="legend"><span><i style="background:#00a29a"></i>Vital few</span><span><i style="background:#3459a4"></i>Other open</span><span><i style="background:#ffcc00"></i>Capacity</span></div>';
+}
+function agingChart(){
+  var s=S().staleDays;var b=[{l:'0–7d',f:function(a){return a<=7;}},{l:'8–14d',f:function(a){return a>7&&a<=14;}},{l:'15–'+(s-1)+'d',f:function(a){return a>14&&a<s;}},{l:s+'–30d',f:function(a){return a>=s&&a<=30;}},{l:'30d+',f:function(a){return a>30&&a>=s;}}];
+  var cols=['#00a29a','#3459a4','#283572','#e89a00','#d64545'];var c=b.map(function(x){return openTasks().filter(function(t){return x.f(ageDays(t));}).length;});var mx=Math.max.apply(null,c.concat([1]));var W=360,H=180,bw=56;
+  return '<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Open task ageing">'+c.map(function(n,i){var h=n/mx*(H-50);var x=20+i*(bw+12);return '<rect x="'+x+'" y="'+(H-28-h)+'" width="'+bw+'" height="'+h+'" rx="4" fill="'+cols[i]+'"/><text x="'+(x+bw/2)+'" y="'+(H-32-h)+'" font-size="12" font-weight="700" text-anchor="middle" fill="#1c2340">'+n+'</text><text x="'+(x+bw/2)+'" y="'+(H-10)+'" font-size="10" text-anchor="middle" fill="#667092">'+b[i].l+'</text>';}).join('')+'</svg>';
+}
+function matrixChart(){
+  var W=360,H=260,P=34;var ts=openTasks().filter(function(t){return t.status!=='Deferred';});var vs=vitalSet();
+  function x(e){return P+(e-0.5)/5*(W-P-10);}function y(i){return H-P-(i-0.5)/5*(H-P-10);}
+  var jit={};var dots=ts.map(function(t){var k=t.impact+'_'+t.effort;jit[k]=(jit[k]||0)+1;var j=jit[k]-1;var dx=(j%3-1)*9,dy=Math.floor(j/3)*9;
+    return '<circle data-open="'+t.id+'" style="cursor:pointer" cx="'+(x(+t.effort||3)+dx)+'" cy="'+(y(+t.impact||3)-dy)+'" r="'+(4+prWeight(t))+'" fill="'+(vs[t.id]?'#00a29a':'#3459a4')+'" fill-opacity=".8" stroke="#fff"><title>'+esc(t.ref+' '+t.title+' · '+quadrant(t))+'</title></circle>';}).join('');
+  var mx=x(3),my=y(3.5);
+  return '<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Impact versus effort matrix"><rect x="'+P+'" y="0" width="'+(mx-P)+'" height="'+my+'" fill="#e3f5f4"/><rect x="'+mx+'" y="0" width="'+(W-10-mx)+'" height="'+my+'" fill="#eef2fa"/><rect x="'+P+'" y="'+my+'" width="'+(mx-P)+'" height="'+(H-P-my)+'" fill="#fafbfe"/><rect x="'+mx+'" y="'+my+'" width="'+(W-10-mx)+'" height="'+(H-P-my)+'" fill="#fdf1ec"/>'+
+   '<text x="'+(P+6)+'" y="14" font-size="10" font-weight="700" fill="#00a29a">QUICK WINS</text><text x="'+(W-14)+'" y="14" font-size="10" font-weight="700" text-anchor="end" fill="#283572">BIG BETS</text><text x="'+(P+6)+'" y="'+(H-P-6)+'" font-size="10" font-weight="700" fill="#667092">FILL-INS</text><text x="'+(W-14)+'" y="'+(H-P-6)+'" font-size="10" font-weight="700" text-anchor="end" fill="#d64545">TIME SINKS</text>'+dots+
+   '<text x="'+((W+P)/2)+'" y="'+(H-8)+'" font-size="10" text-anchor="middle" fill="#667092">Effort →</text><text x="10" y="'+(H/2)+'" font-size="10" text-anchor="middle" fill="#667092" transform="rotate(-90 10 '+(H/2)+')">Impact →</text></svg>';
+}
+function trendChart(){
+  var W=360,H=180,P=26;var weeks=[];for(var i=7;i>=0;i--)weeks.push(weekKey(addDays(TODAY(),-7*i)));
+  var cr=weeks.map(function(w){return tasks().filter(function(t){return weekKey(t.createdAt.slice(0,10))===w;}).length;});
+  var dn=weeks.map(function(w){return tasks().filter(function(t){return t.completedAt&&weekKey(t.completedAt.slice(0,10))===w;}).length;});
+  var mx=Math.max.apply(null,cr.concat(dn).concat([1]));function X(i){return P+i*(W-P-10)/7;}function Y(v){return H-P-v/mx*(H-P-14);}
+  function line(a,c){return '<polyline fill="none" stroke="'+c+'" stroke-width="2.5" points="'+a.map(function(v,i){return X(i)+','+Y(v);}).join(' ')+'"/>'+a.map(function(v,i){return '<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="3" fill="'+c+'"/>';}).join('');}
+  return '<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Created versus completed per week">'+weeks.map(function(w,i){return '<text x="'+X(i)+'" y="'+(H-8)+'" font-size="9" text-anchor="middle" fill="#667092">'+fmtD(w)+'</text>';}).join('')+line(cr,'#3459a4')+line(dn,'#00a29a')+'</svg><div class="legend"><span><i style="background:#3459a4"></i>Created</span><span><i style="background:#00a29a"></i>Completed</span></div>';
+}
+function priorityChart(){
+  var ps=priorities();var rows=ps.map(function(p){var ts=openTasks().filter(function(t){return t.priorityId===p.id&&t.status!=='Deferred';});return {p:p,n:ts.length,v:ts.reduce(function(a,t){return a+score(t);},0)};});
+  var nop=openTasks().filter(function(t){return !prio(t.priorityId);});if(nop.length)rows.push({p:{name:'No priority linked',weight:1},n:nop.length,v:nop.reduce(function(a,t){return a+score(t);},0)});
+  var tot=rows.reduce(function(a,r){return a+r.v;},0)||1;
+  return rows.map(function(r){var pct=Math.round(r.v/tot*100);return '<div style="margin:7px 0"><div class="row small"><b>'+esc(r.p.name)+'</b><span class="tag prio">w'+(r.p.weight||1)+'</span><span class="sp"></span><span class="muted">'+r.n+' tasks · '+pct+'% of focus</span></div><div class="scorebar" style="height:8px"><i style="width:'+pct+'%"></i></div></div>';}).join('');
+}
+
+/* ============ VIEWS ============ */
+function ownerOpts(sel,blank){return (blank!==false?'<option value="">'+(blank||'Unassigned')+'</option>':'')+people().map(function(p){return '<option value="'+p.id+'"'+(p.id===sel?' selected':'')+'>'+esc(p.name)+'</option>';}).join('');}
+function prioOpts(sel){return '<option value="">No priority</option>'+priorities().map(function(p){return '<option value="'+p.id+'"'+(p.id===sel?' selected':'')+'>'+esc(p.name)+' (w'+p.weight+')</option>';}).join('');}
+function statusOpts(sel){return STATUSES.map(function(s){return '<option'+(s===sel?' selected':'')+'>'+s+'</option>';}).join('');}
+function n15(sel){return [1,2,3,4,5].map(function(n){return '<option'+(n==sel?' selected':'')+'>'+n+'</option>';}).join('');}
+
+function vNavigator(){
+  var open=openTasks(),vital=vitalFew(),s=S(),r=ranked();
+  var overdue=open.filter(function(t){return dueIn(t)!=null&&dueIn(t)<0;});
+  var due7=open.filter(function(t){var d=dueIn(t);return d!=null&&d>=0&&d<=7;});
+  var stale=open.filter(function(t){return ageDays(t)>=s.staleDays;});
+  var done7=tasks().filter(function(t){return t.status==='Done'&&t.completedAt&&diffDays(t.completedAt,TODAY())<=7;});
+  var avg=open.length?Math.round(open.reduce(function(a,t){return a+ageDays(t);},0)/open.length):0;
+  var tot=r.reduce(function(a,t){return a+score(t);},0)||1,vit=vital.reduce(function(a,t){return a+score(t);},0);
+  var h='<div class="row"><div><h1>Navigator</h1><p class="sub">Where to throw our effort: the vital few that move the needle, and what can wait.</p></div><span class="sp"></span><button class="btn" data-act="newTask">+ New task</button><button class="btn teal" data-view="capture">Upload transcript / file</button></div>';
+  if(state.demo)h+='<div class="callout gold small">You are looking at <b>sample data</b> so you can see FocusIQ working. When you are ready, go to Settings → “Clear sample data”.</div>';
+  h+='<div class="kpis">'+
+   kpi(open.length,'Open tasks','','open')+kpi(vital.length,'Vital few ('+s.vitalShare+'%)','teal','vital')+kpi(overdue.length,'Overdue','red','overdue')+kpi(due7.length,'Due in 7 days','amber','due7')+kpi(stale.length,'Open ≥ '+s.staleDays+' days','amber','stale')+kpi(done7.length,'Done last 7 days','green','done')+kpi(avg+'d','Average age (open)','','open')+'</div>';
+  h+='<div class="grid g-focus"><div class="card accent"><div class="row"><h2>Focus list · the vital few</h2><span class="sp"></span><span class="small muted">'+vital.length+' tasks carry <b>'+Math.round(vit/tot*100)+'%</b> of focus value</span></div>'+
+   (vital.length?vital.map(function(t,i){var d=dueIn(t);return '<div class="focus-item" data-open="'+t.id+'"><div class="rank">'+(i+1)+'</div><div><div><span class="ref">'+t.ref+'</span> <b>'+esc(t.title)+'</b></div><div class="small muted">'+esc(pname(t.ownerId))+' · '+esc((prio(t.priorityId)||{}).name||'No priority')+' · '+quadrant(t)+'</div><div>'+alertTags(t)+'</div></div><div style="text-align:end;min-width:90px">'+statusPill(t.status)+'<div class="small muted" style="margin-top:4px">'+(d==null?'No due date':'Due '+fmtD(t.dueDate))+'</div><div class="scorebar" style="margin-top:4px"><i style="width:'+scorePct(t)+'%"></i></div></div></div>';}).join(''):'<p class="muted">No open tasks. Upload a transcript or add a task to get started.</p>')+
+   '</div>'+briefCard()+'</div>';
+  h+='<div class="grid g2" style="margin-top:16px"><div class="card navy"><h2>Pareto view · focus value by task</h2>'+paretoChart()+'</div><div class="card navy"><h2>Workload vs capacity</h2>'+workloadChart()+'</div></div>';
+  h+='<div class="grid g3" style="margin-top:16px"><div class="card"><h2>Impact vs effort</h2>'+matrixChart()+'</div><div class="card"><h2>How long tasks stay open</h2>'+agingChart()+'</div><div class="card"><h2>Throughput (8 weeks)</h2>'+trendChart()+'</div></div>';
+  h+='<div class="card gold" style="margin-top:16px"><div class="row"><h2>Focus by strategic priority</h2><span class="sp"></span><button class="btn sm" data-view="team">Manage priorities</button></div>'+priorityChart()+'</div>';
+  return h;
+}
+function kpi(n,l,cls,bucket){return '<div class="kpi '+cls+'" data-bucket="'+bucket+'"><div class="n">'+n+'</div><div class="l">'+esc(l)+'</div></div>';}
+function briefCard(){
+  var b=ui.brief;var h='<div class="card gold brief"><div class="row"><h2>Navigator brief</h2><span class="sp"></span><button class="btn sm gold" data-act="brief">'+(b?'Refresh':'Generate')+'</button></div>';
+  if(!b)return h+'<p class="muted">Get an 80/20 read-out: what to protect, what to defer, who is overloaded and the biggest risks. '+(aiReady()?'Uses your AI agent.':'Runs on built-in rules until AI is connected.')+'</p></div>';
+  if(b.loading)return h+'<p><span class="spinner"></span> Thinking about where your effort creates the most impact…</p></div>';
+  h+='<p class="small muted">'+(b.mode==='rules'?'Rule-based':'AI')+' brief · '+fmtDT(b.at)+'</p>'+(b.error?'<div class="callout red small">AI unavailable ('+esc(b.error)+'). Showing the rule-based brief.</div>':'');
+  h+='<div class="callout">'+esc(b.headline||'')+'</div>';
+  function refLink(ref){var t=taskByRef(ref);return t?'<span class="ref" data-open="'+t.id+'" style="cursor:pointer">'+esc(ref)+'</span> '+esc(t.title):esc(ref||'');}
+  if((b.focus||[]).length)h+='<h3>Protect</h3><ul>'+b.focus.map(function(f){return '<li>'+refLink(f.ref)+'<div class="small muted">'+esc(f.nextAction||f.why||'')+'</div></li>';}).join('')+'</ul>';
+  if((b.defer||[]).length)h+='<h3>Defer or drop</h3><ul>'+b.defer.map(function(f){return '<li>'+refLink(f.ref)+' → '+fmtD(f.newDueDate)+'<div class="small muted">'+esc(f.why||'')+'</div></li>';}).join('')+'</ul>';
+  if((b.reassign||[]).length)h+='<h3>Rebalance</h3><ul>'+b.reassign.map(function(f){return '<li>'+refLink(f.ref)+' → '+esc(f.toName)+'<div class="small muted">'+esc(f.why||'')+'</div></li>';}).join('')+'</ul>';
+  if((b.risks||[]).length)h+='<h3>Risks</h3><ul>'+b.risks.map(function(f){return '<li>'+(f.ref?refLink(f.ref)+': ':'')+esc(f.text)+'</li>';}).join('')+'</ul>';
+  if((b.people||[]).length)h+='<h3>People</h3><ul>'+b.people.map(function(p){return '<li><b>'+esc(p.name)+'</b> <span class="tag '+(p.load==='over'?'overdue':p.load==='under'?'done':'')+'">'+esc(p.load)+'</span> <span class="small muted">'+esc(p.advice||'')+'</span></li>';}).join('')+'</ul>';
+  if(briefOps().length)h+='<button class="btn teal" data-act="applyBrief">Review &amp; apply '+briefOps().length+' suggested change(s)</button>';
+  return h+'</div>';
+}
+function filteredTasks(){
+  var f=ui.filters,vs=vitalSet(),q=f.q.toLowerCase();
+  return tasks().filter(function(t){
+    if(f.status==='open'&&!isOpen(t))return false;if(f.status&&f.status!=='open'&&f.status!=='all'&&t.status!==f.status)return false;
+    if(f.owner&&t.ownerId!==(f.owner==='_none'?'':f.owner))return false;if(f.priority&&t.priorityId!==f.priority)return false;
+    if(f.bucket==='vital'&&!vs[t.id])return false;if(f.bucket==='overdue'&&!(dueIn(t)!=null&&dueIn(t)<0&&isOpen(t)))return false;
+    if(f.bucket==='due7'&&!(dueIn(t)!=null&&dueIn(t)>=0&&dueIn(t)<=7&&isOpen(t)))return false;if(f.bucket==='stale'&&!(isOpen(t)&&ageDays(t)>=S().staleDays))return false;
+    if(f.bucket==='done'&&!(t.status==='Done'&&t.completedAt&&diffDays(t.completedAt,TODAY())<=7))return false;
+    if(q&&(t.ref+' '+t.title+' '+t.description+' '+pname(t.ownerId)).toLowerCase().indexOf(q)<0)return false;return true;
+  }).sort(function(a,b){if(ui.sortBy==='due')return String(a.dueDate||'9999').localeCompare(String(b.dueDate||'9999'));if(ui.sortBy==='age')return ageDays(b)-ageDays(a);if(ui.sortBy==='ref')return a.ref.localeCompare(b.ref);return (isOpen(b)?score(b):-1)-(isOpen(a)?score(a):-1);});
+}
+function vTasks(){
+  var f=ui.filters;var list=filteredTasks();var vs=vitalSet();
+  var h='<div class="row"><div><h1>Tasks</h1><p class="sub">Every task, its owner, how long it has been open and what needs attention. Click a task to reassign, complete, comment or fix it.</p></div><span class="sp"></span><button class="btn" data-act="mode" data-mode="table"'+(ui.tasksMode==='table'?' style="border-color:var(--navy)"':'')+'>Table</button><button class="btn" data-act="mode" data-mode="board"'+(ui.tasksMode==='board'?' style="border-color:var(--navy)"':'')+'>Board</button><button class="btn primary" data-act="newTask">+ New task</button></div>';
+  h+='<div class="card" style="margin-bottom:12px"><div class="row"><input class="in" style="max-width:240px" id="fQ" placeholder="Search tasks…" value="'+esc(f.q)+'">'+
+   '<select class="in" style="max-width:170px" id="fOwner"><option value="">All owners</option><option value="_none"'+(f.owner==='_none'?' selected':'')+'>Unassigned</option>'+ownerOpts(f.owner,false)+'</select>'+
+   '<select class="in" style="max-width:150px" id="fStatus">'+[['open','All open'],['all','All incl. done']].concat(STATUSES.map(function(s){return [s,s];})).map(function(o){return '<option value="'+o[0]+'"'+(f.status===o[0]?' selected':'')+'>'+o[1]+'</option>';}).join('')+'</select>'+
+   '<select class="in" style="max-width:220px" id="fPrio"><option value="">All priorities</option>'+priorities().map(function(p){return '<option value="'+p.id+'"'+(f.priority===p.id?' selected':'')+'>'+esc(p.name)+'</option>';}).join('')+'</select>'+
+   '<select class="in" style="max-width:160px" id="fBucket">'+[['','Any signal'],['vital','Vital few'],['overdue','Overdue'],['due7','Due in 7 days'],['stale','Open ≥ '+S().staleDays+'d'],['done','Done last 7d']].map(function(o){return '<option value="'+o[0]+'"'+(f.bucket===o[0]?' selected':'')+'>'+o[1]+'</option>';}).join('')+'</select>'+
+   '<select class="in" style="max-width:150px" id="fSort">'+[['score','Sort: focus score'],['due','Sort: due date'],['age','Sort: oldest'],['ref','Sort: ref']].map(function(o){return '<option value="'+o[0]+'"'+(ui.sortBy===o[0]?' selected':'')+'>'+o[1]+'</option>';}).join('')+'</select>'+
+   '<span class="sp"></span><span class="small muted">'+list.length+' shown</span><button class="btn sm" data-act="exportCsv">Export CSV</button></div></div>';
+  if(ui.tasksMode==='board'){
+    h+='<div class="kanban">'+STATUSES.map(function(s){var col=list.filter(function(t){return t.status===s;});if(f.status==='open'&&s==='Done')col=tasks().filter(function(t){return t.status==='Done'&&t.completedAt&&diffDays(t.completedAt,TODAY())<=14;});
+      return '<div class="col" data-col="'+s+'"><h3><span>'+s+'</span><span class="muted">'+col.length+'</span></h3>'+col.map(function(t){var late=dueIn(t)!=null&&dueIn(t)<0&&isOpen(t);return '<div class="kcard'+(vs[t.id]?' vital':'')+(late?' late':'')+'" draggable="true" data-drag="'+t.id+'" data-open="'+t.id+'"><div><span class="ref">'+t.ref+'</span>'+(vs[t.id]?' <span class="tag vital">Vital</span>':'')+'</div><div class="b" style="margin:3px 0">'+esc(t.title)+'</div><div class="small muted">'+esc(first(t.ownerId))+' · '+(t.dueDate?'due '+fmtD(t.dueDate):'no date')+' · '+ageDays(t)+'d</div><div>'+alertTags(t)+'</div></div>';}).join('')+'</div>';}).join('')+'</div>';
+    return h;
+  }
+  h+='<div class="card" style="padding:0;overflow:auto"><table class="t"><thead><tr><th>Ref</th><th>Task</th><th>Owner</th><th>Priority</th><th>Focus</th><th>Status</th><th>Due</th><th>Open</th><th>Signals</th><th></th></tr></thead><tbody>'+
+   (list.length?list.map(function(t){return '<tr class="click" data-open="'+t.id+'"><td class="ref">'+t.ref+'</td><td><b>'+esc(t.title)+'</b>'+(vs[t.id]?' <span class="tag vital">Vital</span>':'')+'<div class="small muted">'+esc(t.source&&t.source.name?'From '+t.source.name:'')+(t.comments.length?' · '+t.comments.length+' comment(s)':'')+'</div></td><td>'+esc(pname(t.ownerId))+'</td><td class="small">'+esc((prio(t.priorityId)||{}).name||'—')+'</td><td style="min-width:90px">'+(isOpen(t)?'<div class="small b">'+score(t)+'</div><div class="scorebar"><i style="width:'+scorePct(t)+'%"></i></div>':'—')+'</td><td>'+statusPill(t.status)+'</td><td class="small">'+fmtD(t.dueDate)+'</td><td class="small">'+ageDays(t)+'d</td><td>'+alertTags(t)+'</td><td>'+(isOpen(t)?'<button class="btn sm" data-act="quickDone" data-id="'+t.id+'" title="Mark complete">&#10003;</button>':'')+'</td></tr>';}).join(''):'<tr><td colspan="10" class="muted" style="padding:20px;text-align:center">No tasks match these filters.</td></tr>')+'</tbody></table></div>';
+  return h;
+}
+function vCapture(){
+  var h='<h1>Capture &amp; Import</h1><p class="sub">Drop a meeting transcript, minutes, Word document, PDF or Excel tracker. FocusIQ finds the actions, assigns owners and due dates, and scores them for impact. You review before anything is saved.</p>';
+  h+='<div class="grid g2"><div class="card accent"><h2>1 · Upload a file</h2><div class="drop" id="drop" data-act="pickFile"><div style="font-size:28px">&#128196;</div><b>Drop a file here or click to browse</b><div class="small muted">Teams transcript (.vtt / .docx), minutes (.docx / .pdf / .txt) or a tracker (.xlsx / .csv)</div></div>'+
+   '<label class="f">Meeting or document date (helps resolve “by Friday”)</label><input type="date" class="in" id="capDate" value="'+TODAY()+'">'+
+   '<label class="f">…or paste the transcript / notes</label><textarea class="in" id="capText" placeholder="Paste the Teams transcript, meeting notes or an email thread here"></textarea>'+
+   '<div class="row" style="margin-top:8px"><input class="in" id="capName" placeholder="Source name, e.g. Exco weekly 7 Dec" style="flex:1"><button class="btn teal" data-act="extractPaste">Find &amp; assign tasks</button></div>'+
+   '<div id="capStatus" class="small" style="margin-top:8px"></div>'+(aiReady()?'':'<div class="callout gold small">AI is not connected, so extraction uses simple rules. Add your key in Settings for accurate owner and date detection.</div>')+'</div>';
+  h+='<div class="card navy"><h2>2 · Or add a task manually</h2>'+taskForm({})+'<div class="row" style="margin-top:10px"><span class="sp"></span><button class="btn primary" data-act="saveManual">Add task</button></div></div></div>';
+  if(ui.importRows){var m=ui.importMeta||{};
+    h+='<div class="card gold" id="importReview" style="margin-top:16px"><div class="row"><h2>Review '+ui.importRows.length+' task(s) from “'+esc(m.name)+'”</h2><span class="sp"></span><button class="btn" data-act="cancelImport">Discard</button><button class="btn teal" data-act="commitImport">Assign &amp; track selected</button></div>'+(m.summary?'<div class="callout small">'+esc(m.summary)+'</div>':'')+
+     '<p class="small muted">Fix anything that looks wrong, or use the agent bar above (e.g. “all ICB actions belong to Sandile”). Owners shown in amber were not in your team list and will be added as new people.</p>'+
+     '<div style="overflow:auto"><table class="t"><thead><tr><th></th><th>Task</th><th>Owner</th><th>Due</th><th>Impact</th><th>Effort</th><th>Priority</th></tr></thead><tbody>'+
+     ui.importRows.map(function(r,i){return '<tr><td><input type="checkbox" data-imp="'+i+'" data-k="include"'+(r.include?' checked':'')+'></td><td style="min-width:280px"><input class="in" data-imp="'+i+'" data-k="title" value="'+esc(r.title)+'">'+(r.quote?'<div class="small muted" style="margin-top:3px">“'+esc(r.quote)+'”</div>':'')+(r.dup?'<span class="tag stale">Possible duplicate of '+esc(r.dup)+'</span>':'')+'</td>'+
+      '<td style="min-width:160px"><select class="in" data-imp="'+i+'" data-k="ownerId">'+(r.ownerRaw?'<option value="">+ New: '+esc(r.ownerRaw)+'</option>':'')+ownerOpts(r.ownerId,r.ownerRaw?false:'Unassigned')+'</select>'+(r.ownerRaw?'<span class="tag due">New person</span>':'')+(r.conf<0.5&&!r.ownerRaw&&!r.ownerId?'<span class="tag stale">No owner named</span>':'')+'</td>'+
+      '<td><input type="date" class="in" data-imp="'+i+'" data-k="dueDate" value="'+(r.dueDate||'')+'"></td><td><select class="in" data-imp="'+i+'" data-k="impact">'+n15(r.impact)+'</select></td><td><select class="in" data-imp="'+i+'" data-k="effort">'+n15(r.effort)+'</select></td><td style="min-width:170px"><select class="in" data-imp="'+i+'" data-k="priorityId">'+prioOpts(r.priorityId)+'</select></td></tr>';}).join('')+'</tbody></table></div></div>';}
+  return h;
+}
+function taskForm(t){
+  return '<label class="f">Task</label><input class="in" id="nfTitle" value="'+esc(t.title||'')+'" placeholder="What needs to happen?">'+
+   '<label class="f">Context</label><textarea class="in" id="nfDesc" style="min-height:60px">'+esc(t.description||'')+'</textarea>'+
+   '<div class="grid g2" style="gap:10px"><div><label class="f">Owner</label><select class="in" id="nfOwner">'+ownerOpts(t.ownerId||'')+'</select></div><div><label class="f">Due date</label><input type="date" class="in" id="nfDue" value="'+(t.dueDate||addDays(TODAY(),7))+'"></div>'+
+   '<div><label class="f">Impact (1–5)</label><select class="in" id="nfImpact">'+n15(t.impact||3)+'</select></div><div><label class="f">Effort (1–5)</label><select class="in" id="nfEffort">'+n15(t.effort||3)+'</select></div></div>'+
+   '<label class="f">Strategic priority</label><select class="in" id="nfPrio">'+prioOpts(t.priorityId||'')+'</select>';
+}
+function readTaskForm(){return {title:$('#nfTitle').value.trim(),description:$('#nfDesc').value.trim(),ownerId:$('#nfOwner').value,dueDate:$('#nfDue').value||null,impact:+$('#nfImpact').value,effort:+$('#nfEffort').value,priorityId:$('#nfPrio').value};}
+/* ============ ALERTS & DIGEST ============ */
+var NI={assigned:['#e0ecff','&#128100;'],mention:['#e3f5f4','@'],comment:['#eef2fa','&#128172;'],due:['#fff4d6','&#9200;'],overdue:['#fde8e8','!'],stale:['#fdeedd','&#8987;'],escalation:['#fde8e8','&#9650;'],completed:['#e2f4ea','&#10003;'],deferred:['#f4f1e6','&#8594;']};
+function digestFor(p){
+  var vs=vitalSet();var mine=openTasks().filter(function(t){return t.ownerId===p.id;}).sort(function(a,b){return score(b)-score(a);});
+  return {p:p,overdue:mine.filter(function(t){return dueIn(t)!=null&&dueIn(t)<0;}),week:mine.filter(function(t){var d=dueIn(t);return d!=null&&d>=0&&d<=7;}),stale:mine.filter(function(t){return ageDays(t)>=S().staleDays;}),vital:mine.filter(function(t){return vs[t.id];}),all:mine};
+}
+function digestText(d){
+  function line(t){return '- '+t.ref+' '+t.title+(t.dueDate?' (due '+fmtD(t.dueDate)+')':'')+' · open '+ageDays(t)+'d · '+t.status;}
+  var s='Hi '+d.p.name.split(' ')[0]+',\n\nYour FocusIQ weekly focus for the week of '+fmtD(weekKey())+':\n';
+  if(d.vital.length)s+='\nVITAL FEW (do these first):\n'+d.vital.map(line).join('\n')+'\n';
+  if(d.overdue.length)s+='\nOVERDUE:\n'+d.overdue.map(line).join('\n')+'\n';
+  if(d.week.length)s+='\nDUE IN THE NEXT 7 DAYS:\n'+d.week.map(line).join('\n')+'\n';
+  if(d.stale.length)s+='\nOPEN '+S().staleDays+'+ DAYS (close, re-plan or defer):\n'+d.stale.map(line).join('\n')+'\n';
+  s+='\nAll open tasks: '+d.all.length+'.\nReply in FocusIQ with a comment, e.g. "/done" or "/due Friday", to update a task.\n';
+  return s;
+}
+function vDigest(){
+  var h='<div class="row"><div><h1>Alerts &amp; Weekly Digest</h1><p class="sub">Reminders fire at '+S().reminderDays.join(', ')+' day(s) before the deadline, on the day, when overdue (with escalation after '+S().escalateDays+' days), and once a task has been open '+S().staleDays+'+ days. Every @mention and comment notifies the people involved.</p></div></div>';
+  h+='<div class="grid g2"><div class="card accent"><div class="row"><h2>Notifications</h2><span class="sp"></span><select class="in" id="nFor" style="max-width:200px"><option value="me"'+(ui.notifFor==='me'?' selected':'')+'>Mine</option><option value="all"'+(ui.notifFor==='all'?' selected':'')+'>Everyone</option>'+people().map(function(p){return '<option value="'+p.id+'"'+(ui.notifFor===p.id?' selected':'')+'>'+esc(p.name)+'</option>';}).join('')+'</select><button class="btn sm" data-act="readAll">Mark read</button></div>';
+  var who=ui.notifFor==='me'?me():ui.notifFor;var list=state.notifications.filter(function(n){return who==='all'||n.toId===who;}).slice(0,80);
+  h+=list.length?list.map(function(n){var ic=NI[n.type]||['#eef2fa','•'];var t=n.taskId?byId(state.tasks,n.taskId):null;return '<div class="notif'+(n.read?'':' unread')+'"'+(t?' data-open="'+t.id+'" style="cursor:pointer"':'')+'><div class="ic" style="background:'+ic[0]+'">'+ic[1]+'</div><div style="flex:1"><div>'+esc(n.text)+'</div><div class="small muted">'+(who==='all'?'To '+esc(pname(n.toId))+' · ':'')+fmtDT(n.at)+(n.emailed?' · emailed':'')+'</div></div></div>';}).join(''):'<p class="muted">Nothing here. You are on top of it.</p>';
+  h+='</div><div class="card navy"><h2>Automatic emails</h2><ol class="stepper"><li><b>Daily 07:00</b> – each person gets their new assignments, @mentions, due-date reminders, overdue alerts and '+S().staleDays+'-day alerts.</li><li><b>'+esc(S().digestDay)+' 0'+S().digestHour+':00</b> – weekly digest of all open tasks per person, plus a team summary to the leader.</li><li>Sent by the shared backend, so it works even when nobody has FocusIQ open.</li></ol>'+
+   (conn.scriptUrl?'<div class="callout small">Backend connected.</div><div class="row"><button class="btn teal" data-act="sendDigestNow">Send weekly digest now</button><button class="btn" data-act="sendAlertsNow">Send today’s alerts now</button></div>':'<div class="callout gold small">Backend not connected yet, so emails are not automatic. Use the Outlook buttons below or follow the setup guide (Settings).</div>')+'</div></div>';
+  var ds=people().map(digestFor).filter(function(d){return d.all.length;});
+  h+='<h2 style="margin-top:20px">This week’s digest per person</h2><div class="grid g3">'+ds.map(function(d){
+    return '<div class="card"><div class="row"><h3 style="margin:0">'+esc(d.p.name)+'</h3><span class="sp"></span><span class="small muted">'+d.all.length+' open</span></div><div style="margin:6px 0">'+(d.vital.length?'<span class="tag vital">'+d.vital.length+' vital</span>':'')+(d.overdue.length?'<span class="tag overdue">'+d.overdue.length+' overdue</span>':'')+(d.week.length?'<span class="tag due">'+d.week.length+' due this week</span>':'')+(d.stale.length?'<span class="tag stale">'+d.stale.length+' open '+S().staleDays+'d+</span>':'')+'</div>'+
+    '<ul class="small" style="padding-inline-start:18px;margin:6px 0">'+d.all.slice(0,5).map(function(t){return '<li><span class="ref">'+t.ref+'</span> '+esc(t.title)+' <span class="muted">· '+fmtD(t.dueDate)+'</span></li>';}).join('')+(d.all.length>5?'<li class="muted">+'+(d.all.length-5)+' more</li>':'')+'</ul>'+
+    '<div class="row"><button class="btn sm" data-act="mailDigest" data-id="'+d.p.id+'"'+(d.p.email?'':' disabled title="Add an email address in People"')+'>Email via Outlook</button><button class="btn sm" data-act="copyDigest" data-id="'+d.p.id+'">Copy</button></div></div>';}).join('')+'</div>';
+  return h;
+}
+/* ============ PEOPLE & PRIORITIES ============ */
+function vTeam(){
+  var vs=vitalSet();
+  var h='<h1>People &amp; Priorities</h1><p class="sub">Priorities carry a weight (1–5) that drives the Pareto focus score. Add a new priority and FocusIQ shows what moves into focus and what should be delayed.</p>';
+  h+='<div class="grid g2"><div class="card gold"><div class="row"><h2>Strategic priorities</h2><span class="sp"></span><button class="btn sm primary" data-act="addPrio">+ Add priority</button></div><table class="t"><thead><tr><th>Priority</th><th>Weight</th><th>Open</th><th>Active</th><th></th></tr></thead><tbody>'+
+   priorities().map(function(p){var n=openTasks().filter(function(t){return t.priorityId===p.id;}).length;return '<tr><td><input class="in" data-prio="'+p.id+'" data-k="name" value="'+esc(p.name)+'"><input class="in small" style="margin-top:4px" data-prio="'+p.id+'" data-k="description" value="'+esc(p.description||'')+'" placeholder="Why it matters"></td><td><select class="in" data-prio="'+p.id+'" data-k="weight">'+n15(p.weight)+'</select></td><td>'+n+'</td><td><input type="checkbox" data-prio="'+p.id+'" data-k="active"'+(p.active!==false?' checked':'')+'></td><td><button class="btn sm danger" data-act="delPrio" data-id="'+p.id+'">Remove</button></td></tr>';}).join('')+'</tbody></table></div>';
+  h+='<div class="card accent"><div class="row"><h2>People</h2><span class="sp"></span><button class="btn sm primary" data-act="addPerson">+ Add person</button></div><table class="t"><thead><tr><th>Name / email</th><th>Role</th><th>Capacity</th><th>Open</th><th></th></tr></thead><tbody>'+
+   people().map(function(p){var mine=openTasks().filter(function(t){return t.ownerId===p.id&&t.status!=='Deferred';});var cap=+p.capacity||S().capacity;return '<tr><td><input class="in" data-person="'+p.id+'" data-k="name" value="'+esc(p.name)+'"><input class="in small" style="margin-top:4px" data-person="'+p.id+'" data-k="email" value="'+esc(p.email||'')+'" placeholder="email for alerts"></td><td><input class="in" data-person="'+p.id+'" data-k="role" value="'+esc(p.role||'')+'"></td><td><input type="number" min="1" max="50" class="in" style="width:70px" data-person="'+p.id+'" data-k="capacity" value="'+cap+'"></td><td>'+mine.length+(mine.length>cap?' <span class="tag overdue">over</span>':'')+'<div class="small muted">'+mine.filter(function(t){return vs[t.id];}).length+' vital</div></td><td><button class="btn sm danger" data-act="delPerson" data-id="'+p.id+'">Remove</button></td></tr>';}).join('')+'</tbody></table></div></div>';
+  return h;
+}
+function priorityImpact(beforeSet,label){
+  var after=vitalSet();var into=vitalFew().filter(function(t){return !beforeSet[t.id];});var out=tasks().filter(function(t){return beforeSet[t.id]&&!after[t.id]&&isOpen(t);});
+  var html='<p>After '+esc(label)+', the vital few changed:</p>'+
+   '<h3>Now in focus ('+into.length+')</h3>'+(into.length?'<ul>'+into.map(function(t){return '<li><span class="ref">'+t.ref+'</span> '+esc(t.title)+' – '+esc(pname(t.ownerId))+'</li>';}).join('')+'</ul>':'<p class="muted small">No change.</p>')+
+   '<h3>Dropped out of focus ('+out.length+')</h3>'+(out.length?'<ul>'+out.map(function(t){return '<li><span class="ref">'+t.ref+'</span> '+esc(t.title)+' – '+esc(pname(t.ownerId))+(t.dueDate?' · due '+fmtD(t.dueDate):'')+'</li>';}).join('')+'</ul><div class="callout gold small">These are candidates to delay. Let the agent propose new dates and owners, and notify the people affected.</div>':'<p class="muted small">Nothing displaced.</p>');
+  openModal('Priority change: what moves',html,[{label:'Close',act:'closeModal'},{label:'Ask the agent to re-plan',cls:'teal',fn:function(){closeModal();go('navigator');generateBrief('A priority just changed ('+label+'). Re-plan: which tasks should now be delayed, with new due dates, and who should be told.');}}]);
+}
+/* ============ ACTIVITY & SETTINGS ============ */
+function vLog(){
+  return '<div class="row"><div><h1>Activity</h1><p class="sub">Full audit trail: every change, who made it and whether it came from a person, a comment, an import or the agent.</p></div><span class="sp"></span><button class="btn" data-act="undo"'+(ui.undo.length?'':' disabled')+'>Undo last bulk change</button></div><div class="card" style="padding:0"><table class="t"><thead><tr><th>When</th><th>Who</th><th>Via</th><th>What</th></tr></thead><tbody>'+
+   state.audit.slice(0,300).map(function(a){return '<tr'+(a.taskId?' class="click" data-open="'+a.taskId+'"':'')+'><td class="small" style="white-space:nowrap">'+fmtDT(a.at)+'</td><td class="small">'+esc(a.by)+'</td><td><span class="tag">'+esc(a.via)+'</span></td><td>'+esc(a.text)+'</td></tr>';}).join('')+'</tbody></table></div>';
+}
+function vSettings(){
+  var s=S();var key=localStorage.getItem(LS_AI)||'';
+  var h='<h1>Settings</h1><p class="sub">AI agent, shared backend, alert rules and data.</p><div class="grid g2">';
+  h+='<div class="card accent"><h2>AI agent (Google Gemini)</h2><p class="small muted">The key is stored only in this browser. It is never written into the code or synced to the shared register.</p><label class="f">API key</label><input type="password" class="in" id="sKey" value="'+esc(key)+'" placeholder="Paste your Google AI Studio key"><label class="f">Model</label><input class="in" id="sModel" value="'+esc(s.model)+'"><div class="row" style="margin-top:10px"><button class="btn primary" data-act="saveKey">Save key</button><button class="btn" data-act="testKey">Test AI</button><button class="btn danger" data-act="clearKey">Remove key</button></div><div id="keyStatus" class="small" style="margin-top:6px"></div>'+
+   '<label class="row small" style="margin-top:10px"><input type="checkbox" id="sServerAI"'+(conn.serverAI?' checked':'')+'> Use the team key held in the backend (so colleagues do not need their own key)</label></div>';
+  h+='<div class="card navy"><h2>Shared register &amp; emails (Google Apps Script)</h2><p class="small muted">Connect everyone to one task register in a Google Sheet and switch on automatic daily alerts and the weekly digest. See the setup guide that came with FocusIQ.</p><label class="f">Web App URL</label><input class="in" id="sUrl" value="'+esc(conn.scriptUrl||'')+'" placeholder="https://script.google.com/macros/s/…/exec"><label class="f">Team access code (must match the backend)</label><input type="password" class="in" id="sTok" value="'+esc(conn.syncToken||'')+'"><div class="row" style="margin-top:10px"><button class="btn primary" data-act="saveConn">Save &amp; connect</button><button class="btn" data-act="pull">Pull now</button><button class="btn" data-act="push">Push now</button></div></div>';
+  h+='<div class="card gold"><h2>Alert &amp; focus rules (shared)</h2><div class="grid g2" style="gap:10px"><div><label class="f">Alert when open for (days)</label><input type="number" class="in" id="sStale" value="'+s.staleDays+'"></div><div><label class="f">Reminders before deadline (days)</label><input class="in" id="sRem" value="'+s.reminderDays.join(', ')+'"></div><div><label class="f">Escalate to task creator after overdue (days)</label><input type="number" class="in" id="sEsc" value="'+s.escalateDays+'"></div><div><label class="f">Default capacity (open tasks per person)</label><input type="number" class="in" id="sCap" value="'+s.capacity+'"></div><div><label class="f">Vital few share (%)</label><input type="number" class="in" id="sVital" value="'+s.vitalShare+'"></div><div><label class="f">Weekly digest day</label><select class="in" id="sDay">'+['Monday','Tuesday','Wednesday','Thursday','Friday'].map(function(d){return '<option'+(d===s.digestDay?' selected':'')+'>'+d+'</option>';}).join('')+'</select></div><div><label class="f">Digest hour (0–23)</label><input type="number" class="in" id="sHour" value="'+s.digestHour+'"></div><div><label class="f">Leader summary email</label><input class="in" id="sLead" value="'+esc(s.leaderEmail||'')+'" placeholder="gets the team roll-up"></div></div><div class="row" style="margin-top:10px"><span class="sp"></span><button class="btn primary" data-act="saveRules">Save rules</button></div></div>';
+  h+='<div class="card"><h2>Data</h2><div class="row"><button class="btn" data-act="exportJson">Back up (JSON)</button><button class="btn" data-act="importJson">Restore backup</button><button class="btn" data-act="exportCsv">Export tasks (CSV)</button></div><div class="row" style="margin-top:10px">'+(state.demo?'<button class="btn gold" data-act="clearDemo">Clear sample data</button>':'<button class="btn" data-act="loadDemo">Load sample data</button>')+'<button class="btn danger" data-act="wipe">Erase everything on this device</button></div>'+
+   '<h3 style="margin-top:14px">Comment shortcuts</h3><p class="small muted">In any task comment: <code>@Name</code> notifies a person · <code>/done</code> · <code>/start</code> · <code>/block reason</code> · <code>/assign Noel</code> · <code>/due Friday</code> or <code>/due 2026-12-18</code> · <code>/defer +14</code> · <code>/impact 5</code> · <code>/effort 2</code> · <code>/priority AQP</code></p></div></div>';
+  return h;
+}
+/* ============ DRAWER ============ */
+function openDrawer(id){ui.drawerId=id;renderDrawer();}
+function closeDrawer(){ui.drawerId=null;$('#drawer').classList.add('hidden');}
+function renderDrawer(){
+  var t=ui.drawerId?byId(state.tasks,ui.drawerId):null;var d=$('#drawer');if(!t){d.classList.add('hidden');return;}
+  var vs=vitalSet();
+  d.innerHTML='<div class="dh"><div style="flex:1"><span class="ref" style="color:#ffcc00">'+t.ref+'</span>'+(vs[t.id]?' <span class="tag vital">Vital few</span>':'')+' <span class="small" style="opacity:.8">open '+ageDays(t)+' days</span><h2>'+esc(t.title)+'</h2></div><button class="x" data-act="closeDrawer" aria-label="Close">&times;</button></div>'+
+  '<div class="db"><div>'+alertTags(t)+'</div>'+
+  '<div class="row" style="margin:8px 0">'+(isOpen(t)?'<button class="btn teal sm" data-act="dDone">&#10003; Complete</button>':'<button class="btn sm" data-act="dReopen">Reopen</button>')+'<button class="btn sm" data-act="dDefer">Defer 2 weeks</button><button class="btn sm" data-act="dNudge"'+(person(t.ownerId)&&person(t.ownerId).email?'':' disabled')+'>Nudge owner</button><span class="sp"></span><button class="btn sm danger" data-act="dDelete">Delete</button></div>'+
+  '<label class="f">Title</label><input class="in" data-f="title" value="'+esc(t.title)+'">'+
+  '<div class="grid g2" style="gap:10px"><div><label class="f">Owner (reassign)</label><select class="in" data-f="ownerId">'+ownerOpts(t.ownerId)+'</select></div><div><label class="f">Status</label><select class="in" data-f="status">'+statusOpts(t.status)+'</select></div>'+
+  '<div><label class="f">Due date</label><input type="date" class="in" data-f="dueDate" value="'+(t.dueDate||'')+'"></div><div><label class="f">Priority</label><select class="in" data-f="priorityId">'+prioOpts(t.priorityId)+'</select></div>'+
+  '<div><label class="f">Impact</label><select class="in" data-f="impact">'+n15(t.impact)+'</select></div><div><label class="f">Effort</label><select class="in" data-f="effort">'+n15(t.effort)+'</select></div></div>'+
+  '<label class="f">Context</label><textarea class="in" data-f="description" style="min-height:60px">'+esc(t.description)+'</textarea>'+
+  '<div class="callout small" style="margin-top:10px"><b>Why this score:</b> '+esc(whyText(t))+' Quadrant: '+quadrant(t)+'.</div>'+
+  (t.source&&(t.source.name||t.source.quote)?'<div class="small muted">Source: '+esc(t.source.name||t.source.type)+(t.source.quote?'<br>“'+esc(t.source.quote)+'”':'')+'</div>':'')+
+  '<h3 style="margin-top:16px">Comments</h3>'+(t.comments.length?t.comments.map(function(c){return '<div class="comment"><span class="who">'+esc(c.by)+'</span> <span class="when">'+fmtDT(c.at)+'</span>'+(c.actions&&c.actions.length?' <span class="tag">'+esc(c.actions.join(', '))+'</span>':'')+'<div>'+renderCommentText(c.text)+'</div></div>';}).join(''):'<p class="small muted">No comments yet.</p>')+
+  '<textarea class="in" id="cText" style="min-height:70px" placeholder="Comment… @Name to notify · /done · /due Friday · /assign Noel · /block reason"></textarea><div class="row" style="margin-top:6px"><span class="small muted">Watching: '+esc((t.watchers||[]).map(first).join(', '))+'</span><span class="sp"></span><button class="btn primary sm" data-act="dComment">Post</button></div>'+
+  '<h3 style="margin-top:16px">History</h3>'+t.history.slice().reverse().map(function(x){return '<div class="hist"><b>'+esc(x.by)+'</b> · '+fmtDT(x.at)+' · <span class="muted">'+esc(x.via)+'</span><br>'+esc(x.text)+'</div>';}).join('')+'</div>';
+  d.classList.remove('hidden');
+}
+/* ============ MODAL / TOAST ============ */
+var modalFns=[];
+function openModal(title,body,buttons){$('#modalTitle').textContent=title;$('#modalBody').innerHTML=body;modalFns=[];
+  $('#modalFoot').innerHTML=(buttons||[]).map(function(b,i){modalFns[i]=b.fn||null;return '<button class="btn '+(b.cls||'')+'" '+(b.act?'data-act="'+b.act+'"':'data-mfn="'+i+'"')+'>'+esc(b.label)+'</button>';}).join('');
+  $('#modalWrap').classList.remove('hidden');}
+function closeModal(){$('#modalWrap').classList.add('hidden');}
+var toastTimer;
+function toast(msg,withUndo){var el=$('#toast');el.innerHTML='<span>'+esc(msg)+'</span>'+(withUndo&&ui.undo.length?'<button data-act="undo">Undo</button>':'');el.classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.add('hidden');},5000);}
+
+/* ============ RENDER / ROUTING ============ */
+function go(v){ui.view=v;render();window.scrollTo(0,0);}
+function render(){
+  var views={navigator:vNavigator,tasks:vTasks,capture:vCapture,digest:vDigest,team:vTeam,log:vLog,settings:vSettings};
+  $('#main').innerHTML=(views[ui.view]||vNavigator)()+'<div class="foot">Impactful FocusIQ · Powered by LRMG · Pareto task navigator</div>';
+  $$('#nav button').forEach(function(b){b.classList.toggle('on',b.dataset.view===ui.view);});
+  $('#meSel').innerHTML=people().map(function(p){return '<option value="'+p.id+'"'+(p.id===me()?' selected':'')+'>'+esc(p.name)+'</option>';}).join('');
+  var u=myUnread();$('#bellCount').textContent=u?String(u):'';$('#bellCount').style.display=u?'':'none';
+  if(ui.drawerId)renderDrawer();
+  bindView();
+}
+function bindView(){
+  var drop=$('#drop');
+  if(drop){['dragover','dragenter'].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.classList.add('over');});});['dragleave','drop'].forEach(function(e){drop.addEventListener(e,function(){drop.classList.remove('over');});});
+    drop.addEventListener('drop',function(ev){ev.preventDefault();var f=ev.dataTransfer.files[0];if(f)ingestFile(f);});}
+  $$('[data-drag]').forEach(function(c){c.addEventListener('dragstart',function(ev){ev.dataTransfer.setData('text/plain',c.dataset.drag);});});
+  $$('[data-col]').forEach(function(col){col.addEventListener('dragover',function(ev){ev.preventDefault();col.classList.add('drag');});col.addEventListener('dragleave',function(){col.classList.remove('drag');});
+    col.addEventListener('drop',function(ev){ev.preventDefault();col.classList.remove('drag');var t=byId(state.tasks,ev.dataTransfer.getData('text/plain'));if(t&&t.status!==col.dataset.col){updateTask(t,{status:col.dataset.col},'manual');save();render();toast(t.ref+' → '+col.dataset.col);}});});
+}
+function csvExport(){
+  var rows=[['Ref','Title','Owner','Owner email','Status','Priority','Impact','Effort','Focus score','Vital few','Created','Due','Completed','Days open','Signals','Source']];var vs=vitalSet();
+  tasks().forEach(function(t){var p=person(t.ownerId)||{};rows.push([t.ref,t.title,p.name||'',p.email||'',t.status,(prio(t.priorityId)||{}).name||'',t.impact,t.effort,isOpen(t)?score(t):'',vs[t.id]?'Yes':'',t.createdAt.slice(0,10),t.dueDate||'',t.completedAt?t.completedAt.slice(0,10):'',ageDays(t),alertsOf(t).map(function(a){return a.l;}).join('; '),(t.source||{}).name||'']);});
+  download('FocusIQ-tasks-'+TODAY()+'.csv',rows.map(function(r){return r.map(function(c){c=String(c==null?'':c);return /[",\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c;}).join(',');}).join('\n'),'text/csv');
+}
+function download(name,content,type){var b=new Blob([content],{type:type});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);}
+/* ============ EVENTS ============ */
+document.addEventListener('click',function(ev){
+  var el=ev.target.closest('[data-act],[data-view],[data-open],[data-prompt],[data-mfn],[data-bucket]');if(!el)return;
+  if(el.dataset.mfn!=null){var fn=modalFns[+el.dataset.mfn];if(fn)fn();return;}
+  if(el.dataset.view){go(el.dataset.view);return;}
+  if(el.dataset.prompt){$('#agentInput').value=el.dataset.prompt;runAgent(el.dataset.prompt);return;}
+  if(el.dataset.bucket){ui.filters={q:'',owner:'',status:el.dataset.bucket==='done'?'all':'open',priority:'',bucket:el.dataset.bucket==='open'?'':el.dataset.bucket};go('tasks');return;}
+  var act=el.dataset.act;
+  if(!act&&el.dataset.open){if(ev.target.closest('[data-act]'))return;openDrawer(el.dataset.open);return;}
+  var t=ui.drawerId?byId(state.tasks,ui.drawerId):null;
+  switch(act){
+    case 'closeModal':closeModal();break;
+    case 'closeDrawer':closeDrawer();break;
+    case 'undo':undoLast();break;
+    case 'mode':ui.tasksMode=el.dataset.mode;render();break;
+    case 'newTask':openModal('New task',taskForm({}),[{label:'Cancel',act:'closeModal'},{label:'Add task',cls:'primary',fn:function(){var o=readTaskForm();if(!o.title){toast('Give the task a title');return;}var nt=createTask(o,'manual');runAlertEngine();save();closeModal();render();toast(nt.ref+' created and assigned to '+pname(nt.ownerId));}}]);break;
+    case 'saveManual':var o=readTaskForm();if(!o.title){toast('Give the task a title');return;}var nt=createTask(o,'manual');runAlertEngine();save();render();toast(nt.ref+' created and assigned to '+pname(nt.ownerId));break;
+    case 'quickDone':var qt=byId(state.tasks,el.dataset.id);if(qt){updateTask(qt,{status:'Done'},'manual');save();render();toast(qt.ref+' completed');}break;
+    case 'brief':generateBrief();break;
+    case 'applyBrief':previewOps('Apply Navigator suggestions','',briefOps(),'agent');break;
+    case 'pickFile':$('#fileInput').click();break;
+    case 'extractPaste':var tx=$('#capText').value;if(!tx.trim()){toast('Paste some text or upload a file');return;}extractFromText(cleanTranscript(tx),{name:$('#capName').value.trim()||'Pasted notes '+fmtD(TODAY()),type:'transcript',date:$('#capDate').value});break;
+    case 'cancelImport':ui.importRows=null;render();break;
+    case 'commitImport':commitImport();break;
+    case 'exportCsv':csvExport();break;
+    case 'readAll':state.notifications.forEach(function(n){if((ui.notifFor==='all'||n.toId===(ui.notifFor==='me'?me():ui.notifFor))&&!n.read){n.read=true;touch(n);}});save();render();break;
+    case 'sendDigestNow':serverAction('sendDigest');break;
+    case 'sendAlertsNow':serverAction('sendAlerts');break;
+    case 'mailDigest':var p=person(el.dataset.id);if(p&&p.email){var d=digestFor(p);var body=digestText(d);if(body.length>1800)body=body.slice(0,1780)+'\n…(see FocusIQ for the full list)';window.location.href='mailto:'+encodeURIComponent(p.email)+'?subject='+encodeURIComponent('FocusIQ weekly focus: '+d.all.length+' open, '+d.overdue.length+' overdue')+'&body='+encodeURIComponent(body);}break;
+    case 'copyDigest':var pc=person(el.dataset.id);if(pc&&navigator.clipboard){navigator.clipboard.writeText(digestText(digestFor(pc))).then(function(){toast('Digest copied');});}break;
+    case 'addPrio':openModal('Add strategic priority','<label class="f">Priority</label><input class="in" id="apName" placeholder="e.g. Land 3 AQP contracts by March"><label class="f">Weight (1 = nice to have, 5 = must win)</label><select class="in" id="apW">'+n15(4)+'</select><label class="f">Why it matters</label><input class="in" id="apD">',[{label:'Cancel',act:'closeModal'},{label:'Add & show impact',cls:'primary',fn:function(){var nm=$('#apName').value.trim();if(!nm)return;var before=vitalSet();state.priorities.push({id:uid('pr'),name:nm,weight:+$('#apW').value,description:$('#apD').value,active:true,createdAt:nowISO(),updatedAt:nowISO()});audit('Added priority '+nm+' (weight '+$('#apW').value+')','manual');save();closeModal();render();
+      openModal('Link tasks to “'+nm+'”','<p>Which open tasks serve this new priority? Linking them recalculates the focus list.</p>'+openTasks().map(function(x){return '<label class="op"><input type="checkbox" data-link="'+x.id+'"><div><span class="ref">'+x.ref+'</span> '+esc(x.title)+' <span class="small muted">· '+esc((prio(x.priorityId)||{}).name||'no priority')+'</span></div></label>';}).join(''),[{label:'Skip',fn:function(){closeModal();priorityImpact(before,'adding “'+nm+'”');}},{label:'Link & show impact',cls:'teal',fn:function(){var pr=matchPriority(nm);$$('[data-link]').filter(function(c){return c.checked;}).forEach(function(c){var lt=byId(state.tasks,c.dataset.link);if(lt)updateTask(lt,{priorityId:pr.id},'manual');});save();render();closeModal();priorityImpact(before,'adding “'+nm+'”');}}]);}}]);break;
+    case 'delPrio':var pr=prio(el.dataset.id);if(pr&&confirm('Remove priority “'+pr.name+'”? Linked tasks keep their data but lose the weight.')){var b4=vitalSet();pr.deleted=true;touch(pr);audit('Removed priority '+pr.name,'manual');save();render();priorityImpact(b4,'removing “'+pr.name+'”');}break;
+    case 'addPerson':openModal('Add person','<label class="f">Name</label><input class="in" id="npName"><label class="f">Email (for alerts and digests)</label><input class="in" id="npEmail"><label class="f">Role</label><input class="in" id="npRole"><label class="f">Capacity (open tasks)</label><input type="number" class="in" id="npCap" value="'+S().capacity+'">',[{label:'Cancel',act:'closeModal'},{label:'Add',cls:'primary',fn:function(){var nm=$('#npName').value.trim();if(!nm)return;state.people.push({id:uid('p'),name:nm,email:$('#npEmail').value.trim(),role:$('#npRole').value.trim(),capacity:+$('#npCap').value||S().capacity,updatedAt:nowISO()});audit('Added person '+nm,'manual');save();closeModal();render();}}]);break;
+    case 'delPerson':var pp=person(el.dataset.id);var cnt=openTasks().filter(function(x){return x.ownerId===el.dataset.id;});if(pp&&confirm('Remove '+pp.name+'?'+(cnt.length?' Their '+cnt.length+' open task(s) become unassigned.':''))){pushUndo('remove '+pp.name);cnt.forEach(function(x){updateTask(x,{ownerId:''},'manual');});pp.deleted=true;touch(pp);audit('Removed person '+pp.name,'manual');save();render();toast(pp.name+' removed',true);}break;
+    case 'saveKey':var k=$('#sKey').value.trim();if(k)localStorage.setItem(LS_AI,k);else localStorage.removeItem(LS_AI);S().model=$('#sModel').value.trim()||'gemini-2.5-flash';touch(S());conn.serverAI=$('#sServerAI').checked;localStorage.setItem(LS_CONN,JSON.stringify(conn));save();render();toast(k?'AI key saved in this browser':'AI key removed');break;
+    case 'clearKey':localStorage.removeItem(LS_AI);render();toast('AI key removed from this browser');break;
+    case 'testKey':var ks=$('#keyStatus');var kv=$('#sKey').value.trim();if(kv)localStorage.setItem(LS_AI,kv);S().model=$('#sModel').value.trim()||S().model;ks.innerHTML='<span class="spinner"></span> Testing…';callAI('Reply with JSON {"ok":true,"message":"FocusIQ agent ready"}').then(function(r){ks.innerHTML='<span style="color:var(--green)">&#10003; '+esc(r.message||'Connected')+'</span>';}).catch(function(e){ks.innerHTML='<span style="color:var(--red)">'+esc(e.message==='NO_KEY'?'No key entered':e.message)+'</span>';});break;
+    case 'saveConn':conn.scriptUrl=$('#sUrl').value.trim();conn.syncToken=$('#sTok').value.trim();conn.serverAI=$('#sServerAI').checked;localStorage.setItem(LS_CONN,JSON.stringify(conn));if(conn.scriptUrl)pullRemote().then(pushRemote);else{setSync('Local only');toast('Disconnected – working locally');}break;
+    case 'pull':pullRemote();break;
+    case 'push':pushRemote().then(function(){toast('Pushed to the shared register');});break;
+    case 'saveRules':var s=S();s.staleDays=clamp($('#sStale').value,1,365);s.reminderDays=$('#sRem').value.split(/[,\s]+/).map(Number).filter(function(n){return n>0;});if(!s.reminderDays.length)s.reminderDays=[3];s.escalateDays=clamp($('#sEsc').value,1,90);s.capacity=clamp($('#sCap').value,1,100);s.vitalShare=clamp($('#sVital').value,5,50);s.digestDay=$('#sDay').value;s.digestHour=clamp($('#sHour').value,0,23);s.leaderEmail=$('#sLead').value.trim();touch(s);audit('Updated alert and focus rules','manual');runAlertEngine();save();render();toast('Rules saved');break;
+    case 'exportJson':download('FocusIQ-backup-'+TODAY()+'.json',JSON.stringify(state,null,1),'application/json');break;
+    case 'importJson':$('#jsonInput').click();break;
+    case 'clearDemo':if(confirm('Remove all sample tasks, notifications and activity? People and priorities stay so you can edit them.')){var stamp=nowISO();state.tasks.forEach(function(x){if(x.demo){x.deleted=true;x.updatedAt=stamp;}});state.notifications=[];state.audit=[];state.demo=false;audit('Sample data cleared','manual');save();render();toast('Sample data cleared. Ready for real work.');}break;
+    case 'loadDemo':if(confirm('Load sample tasks alongside your data?')){var sd=seed();sd.tasks.forEach(function(x){x.ref=nextRef();state.tasks.push(x);});state.demo=true;save();render();}break;
+    case 'wipe':if(confirm('Erase everything stored on this device? (The shared register is not affected.)')){localStorage.removeItem(LS_KEY);location.reload();}break;
+    case 'dDone':if(t){updateTask(t,{status:'Done'},'manual');save();render();toast(t.ref+' completed');}break;
+    case 'dReopen':if(t){updateTask(t,{status:'In progress'},'manual');save();render();}break;
+    case 'dDefer':if(t){updateTask(t,{status:'Deferred',dueDate:addDays(t.dueDate&&t.dueDate>TODAY()?t.dueDate:TODAY(),14)},'manual');if(t.ownerId!==me())notify(t.ownerId,'deferred',t,meName()+' deferred '+t.ref+' to '+fmtD(t.dueDate)+'.');save();render();toast(t.ref+' deferred to '+fmtD(t.dueDate));}break;
+    case 'dNudge':if(t){var op=person(t.ownerId);if(op&&op.email)window.location.href='mailto:'+encodeURIComponent(op.email)+'?subject='+encodeURIComponent('Quick check-in: '+t.ref+' '+t.title)+'&body='+encodeURIComponent('Hi '+op.name.split(' ')[0]+',\n\nChecking in on '+t.ref+' “'+t.title+'”'+(t.dueDate?' (due '+fmtD(t.dueDate)+')':'')+'. It has been open '+ageDays(t)+' days. Where are we, and is anything blocking you?\n\nThanks');audit('Nudged '+pname(t.ownerId)+' on '+t.ref,'manual',t.id);save();}break;
+    case 'dDelete':if(t&&confirm('Delete '+t.ref+'?')){pushUndo('delete '+t.ref);t.deleted=true;touch(t);audit('Deleted '+t.ref+' “'+t.title+'”','manual',t.id);closeDrawer();save();render();toast(t.ref+' deleted',true);}break;
+    case 'dComment':if(t){var ct=$('#cText').value;if(!ct.trim())return;var applied=addComment(t,ct,'comment');save();render();toast(applied&&applied.length?'Posted · '+applied.join(', '):'Comment posted');}break;
+  }
+});
+document.addEventListener('change',function(ev){
+  var el=ev.target;
+  if(el.dataset.f&&ui.drawerId){var t=byId(state.tasks,ui.drawerId);var ch={};var v=el.value;if(el.dataset.f==='impact'||el.dataset.f==='effort')v=+v;if(el.dataset.f==='dueDate')v=v||null;ch[el.dataset.f]=v;if(updateTask(t,ch,'manual')){runAlertEngine();save();render();}return;}
+  if(el.dataset.imp!=null){var r=ui.importRows[+el.dataset.imp];var k=el.dataset.k;r[k]=el.type==='checkbox'?el.checked:(k==='impact'||k==='effort')?+el.value:el.value||(k==='dueDate'?null:'');if(k==='ownerId'&&el.value)r.ownerRaw='';return;}
+  if(el.dataset.prio){var p=prio(el.dataset.prio);var before=vitalSet();var key=el.dataset.k;var val=el.type==='checkbox'?el.checked:key==='weight'?+el.value:el.value;p[key]=val;touch(p);audit('Priority “'+p.name+'”: '+key+' → '+val,'manual');save();render();if(key==='weight'||key==='active')priorityImpact(before,'changing “'+p.name+'”');return;}
+  if(el.dataset.person){var pe=person(el.dataset.person);var k2=el.dataset.k;pe[k2]=k2==='capacity'?(+el.value||S().capacity):el.value.trim();touch(pe);audit('Updated '+pe.name+' ('+k2+')','manual');save();render();return;}
+  if(el.id==='meSel'){localStorage.setItem(LS_ME,el.value);render();toast('Now working as '+pname(el.value));return;}
+  if(el.id==='fOwner'){ui.filters.owner=el.value;render();}
+  if(el.id==='fStatus'){ui.filters.status=el.value;render();}
+  if(el.id==='fPrio'){ui.filters.priority=el.value;render();}
+  if(el.id==='fBucket'){ui.filters.bucket=el.value;render();}
+  if(el.id==='fSort'){ui.sortBy=el.value;render();}
+  if(el.id==='nFor'){ui.notifFor=el.value;render();}
+  if(el.id==='fileInput'){var f=el.files[0];el.value='';if(f){if(ui.view!=='capture')go('capture');ingestFile(f);}}
+  if(el.id==='jsonInput'){var fj=el.files[0];el.value='';if(fj)fj.text().then(function(tx){try{var s=JSON.parse(tx);if(!s.tasks)throw new Error('Not a FocusIQ backup');mergeIn(s);save();render();toast('Backup restored and merged');}catch(e){toast('Restore failed: '+e.message);}});}
+});
+var qTimer;
+document.addEventListener('input',function(ev){if(ev.target.id==='fQ'){clearTimeout(qTimer);var v=ev.target.value;qTimer=setTimeout(function(){ui.filters.q=v;render();var i=$('#fQ');if(i){i.focus();i.setSelectionRange(v.length,v.length);}},300);}});
+$('#agentInput').addEventListener('keydown',function(ev){if(ev.key==='Enter')runAgent(ev.target.value);});
+$('#agentGo').addEventListener('click',function(){runAgent($('#agentInput').value);});
+$('#bellBtn').addEventListener('click',function(){ui.notifFor='me';go('digest');});
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){closeModal();closeDrawer();}});
+
+/* ============ INIT ============ */
+load();runAlertEngine();save(true);render();
+setSync(conn.scriptUrl?'Connecting…':'Local only');
+if(conn.scriptUrl){pullRemote(true);setInterval(function(){if(document.visibilityState==='visible')pullRemote(true);},120000);}
+setInterval(function(){runAlertEngine();save(true);var u=myUnread();$('#bellCount').textContent=u?String(u):'';$('#bellCount').style.display=u?'':'none';},600000);
+})();
+</script>
+</body>
+</html>
